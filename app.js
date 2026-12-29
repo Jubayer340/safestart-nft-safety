@@ -264,3 +264,13 @@ if (typeof document !== 'undefined' && typeof location !== 'undefined') {
     if (!location.search.includes('v=' + version)) location.replace(location.pathname + '?v=' + version + location.hash);
   }
 }
+
+if (typeof document !== 'undefined') {
+  const swipeBtn = document.getElementById('swipeBtn');
+  const splashEl = document.getElementById('splash');
+  if (swipeBtn && splashEl) swipeBtn.onclick = () => { splashEl.classList.add('hide'); setTimeout(() => splashEl.remove(), 850); };
+  const bubble = document.getElementById('avatarBubble');
+  const messages = ['Hello, need help? Click me', 'Stay safe, check before you mint', 'Need support? Click me', 'Not sure about an NFT? Click me', 'SafeStart is here to help'];
+  let msgIndex = 0;
+  if (bubble) setInterval(() => { msgIndex = (msgIndex + 1) % messages.length; bubble.textContent = messages[msgIndex]; bubble.style.animation = 'none'; void bubble.offsetWidth; bubble.style.animation = ''; }, 6000);
+}
