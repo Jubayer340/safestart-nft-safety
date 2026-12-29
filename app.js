@@ -256,3 +256,11 @@ if (typeof document !== 'undefined') {
   const panel = document.getElementById('supportPanel');
   if (avatar && panel) avatar.onclick = () => panel.classList.toggle('open');
 }
+
+if (typeof document !== 'undefined' && typeof location !== 'undefined') {
+  const version = '20261230-0426';
+  if (localStorage.getItem('safestartVersion') !== version) {
+    localStorage.setItem('safestartVersion', version);
+    if (!location.search.includes('v=' + version)) location.replace(location.pathname + '?v=' + version + location.hash);
+  }
+}
