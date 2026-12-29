@@ -180,6 +180,14 @@ body{top:0!important;position:static!important}
 .swipe-hint{margin-top:34px;color:#b9f3d0;font-weight:900;letter-spacing:.18em;text-transform:uppercase;font-size:12px;animation:bounceUp 1.4s infinite}
 @keyframes bounceUp{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @media(max-width:640px){.lang-wrap{top:auto;bottom:16px;right:16px}}
+
+.support-avatar{position:fixed;left:16px;bottom:16px;z-index:70;width:76px;height:86px;border:0;background:transparent;cursor:pointer;animation:robotFloat 2.4s ease-in-out infinite;filter:drop-shadow(0 18px 28px rgba(53,208,127,.35))}
+.support-avatar svg{width:100%;height:100%}
+.robot-arm{transform-origin:20px 42px;animation:robotWave 1.6s ease-in-out infinite}
+@keyframes robotFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes robotWave{0%,100%{transform:rotate(0)}50%{transform:rotate(-18deg)}}
+.support-panel{position:fixed;left:16px;bottom:112px;z-index:71;width:min(320px,calc(100vw - 32px));background:#07140d;border:1px solid #35d07f;border-radius:24px;padding:18px;box-shadow:0 30px 80px rgba(0,0,0,.5);display:none}
+.support-panel.open{display:block;animation:popIn .35s ease}
 </style>
 </head>
 <body>
@@ -372,5 +380,26 @@ body{top:0!important;position:static!important}
 <div class="footer"><span>SafeStart · NFT Safety Starter</span><span>Built by Jubayer Hossain · Bangladesh · Global language support</span></div>
 <div id="google_translate_element"></div></main>
 <script src="app.js"></script><script>function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:"en",autoDisplay:false},"google_translate_element");}</script><script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+<button class="support-avatar notranslate" id="supportAvatar" aria-label="Support help">
+<svg viewBox="0 0 100 110" fill="none">
+<rect x="28" y="18" width="44" height="38" rx="14" fill="#0b2015" stroke="#35d07f" stroke-width="3"/>
+<circle cx="41" cy="36" r="5" fill="#35d07f"/><circle cx="59" cy="36" r="5" fill="#35d07f"/>
+<path d="M40 47c6 5 14 5 20 0" stroke="#b9f3d0" stroke-width="3" stroke-linecap="round"/>
+<path d="M50 18V8" stroke="#35d07f" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="6" r="4" fill="#35d07f"/>
+<rect x="34" y="60" width="32" height="26" rx="10" fill="#35d07f"/>
+<path d="M50 66l10 4v6c0 6-4 10-10 12-6-2-10-6-10-12v-6l10-4z" fill="white"/>
+<g class="robot-arm"><path d="M34 66L18 52" stroke="#35d07f" stroke-width="7" stroke-linecap="round"/><circle cx="16" cy="50" r="6" fill="#b9f3d0"/></g>
+<path d="M66 66l14 10" stroke="#35d07f" stroke-width="7" stroke-linecap="round"/><circle cx="82" cy="78" r="6" fill="#b9f3d0"/>
+<path d="M42 86v14M58 86v14" stroke="#35d07f" stroke-width="7" stroke-linecap="round"/>
+<path d="M34 104h14M52 104h14" stroke="#b9f3d0" stroke-width="6" stroke-linecap="round"/>
+</svg>
+</button>
+<div class="support-panel" id="supportPanel">
+<div class="eyebrow">Support Help</div>
+<h3>Need help?</h3>
+<p class="muted">SafeStart support team is ready on Telegram and Discord.</p>
+<div class="actions"><a class="btn" target="_blank" href="https://t.me/Jubayer01Web3">Telegram Support</a><a class="btn secondary" target="_blank" href="https://discord.gg/QQkvRvrRw">Discord Support</a></div>
+</div>
 </body>
 </html>

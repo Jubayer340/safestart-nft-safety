@@ -250,3 +250,9 @@ if (typeof document !== 'undefined') {
     langPanel.onclick = e => { if (e.target === langPanel) langPanel.classList.remove('open'); };
   }
 }
+
+if (typeof document !== 'undefined') {
+  const avatar = document.getElementById('supportAvatar');
+  const panel = document.getElementById('supportPanel');
+  if (avatar && panel) avatar.onclick = () => panel.classList.toggle('open');
+}
