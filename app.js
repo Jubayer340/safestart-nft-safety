@@ -101,3 +101,21 @@ if (typeof document !== 'undefined') {
     if (combo) { combo.value = langSelect.value; combo.dispatchEvent(new Event('change')); }
   });
 }
+
+// Full page translation fix
+if (typeof document !== 'undefined') {
+  const fullLang = document.getElementById('language');
+  if (fullLang) {
+    const match = document.cookie.match(/googtrans=\/en\/([^;]+)/);
+    if (match) fullLang.value = decodeURIComponent(match[1]);
+    fullLang.addEventListener('change', () => {
+      const lang = fullLang.value;
+      if (lang === 'en') {
+        document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+      } else {
+        document.cookie = 'googtrans=/en/' + lang + '; path=/;';
+      }
+      location.reload();
+    });
+  }
+}
