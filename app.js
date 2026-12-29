@@ -136,10 +136,10 @@ if (typeof document !== 'undefined') {
     while ((node = walker.nextNode())) originalTexts.push({ node, text: node.textContent });
   }
   async function translateText(text, lang) {
-    const url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text) + '&langpair=en|' + encodeURIComponent(lang);
+    const url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=' + encodeURIComponent(lang) + '&dt=t&q=' + encodeURIComponent(text);
     const res = await fetch(url);
     const data = await res.json();
-    return data && data.responseData && data.responseData.translatedText ? data.responseData.translatedText : text;
+    return data && data[0] ? data[0].map(part => part[0]).join('') : text;
   }
   async function translatePage(lang) {
     collectTexts();
