@@ -209,3 +209,12 @@ if (typeof document !== 'undefined') {
       (items.length ? '<p class="muted">NFT list preview</p><ul>' + items.slice(0,10).map(i => '<li>' + ((i.token && (i.token.name || i.token.symbol)) || i.id || 'NFT') + '</li>').join('') + '</ul>' : '<p class="muted">No NFT data returned from public source for this wallet or chain. Open source links to verify live.</p>');
   });
 }
+
+if (typeof document !== 'undefined') {
+  document.querySelectorAll('.chain-logo').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.chain-logo').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const select = document.getElementById('chain');
+    if (select) select.value = btn.dataset.chain;
+  }));
+}

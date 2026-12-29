@@ -157,7 +157,12 @@ body{top:0!important;position:static!important}
  main{max-width:1180px}
  .hero{grid-template-columns:1.12fr .88fr}
 }
-.brand-sub{white-space:nowrap;font-size:9px;letter-spacing:.18em}.nav-links{flex-wrap:nowrap;white-space:nowrap}@media(max-width:1100px){.nav-links{display:none}}</style>
+.brand-sub{white-space:nowrap;font-size:9px;letter-spacing:.18em}.nav-links{flex-wrap:nowrap;white-space:nowrap}@media(max-width:1100px){.nav-links{display:none}}
+.chain-grid{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.chain-logo{display:inline-flex;align-items:center;gap:9px;padding:10px 14px;border-radius:999px;border:1px solid #2b6a49;background:#07140d;color:#eafff2;font-weight:900;cursor:pointer;transition:.25s}
+.chain-logo img{width:26px;height:26px;border-radius:50%;background:#fff;object-fit:contain}
+.chain-logo:hover,.chain-logo.active{border-color:#35d07f;transform:translateY(-2px);box-shadow:0 14px 32px rgba(53,208,127,.18)}
+</style>
 </head>
 <body>
 <div class="splash notranslate" id="splash"><div class="splash-inner"><div class="splash-logo"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11C7.4 20.4 4 16 4 11V5l8-3z" fill="white"/><path d="M8.5 12.2l2.3 2.3 4.7-5" stroke="#0f7a45" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="splash-name">Safe<span>Start</span></div><div class="splash-sub">NFT Safety Starter</div></div></div><header class="nav"><div class="nav-inner">
@@ -261,8 +266,18 @@ body{top:0!important;position:static!important}
 <div>
 <label for="walletAddress">Wallet address</label>
 <input id="walletAddress" placeholder="0x... public wallet address">
-<label for="chain">Chain</label>
-<select id="chain"><option value="ethereum">Ethereum</option><option value="polygon">Polygon</option><option value="base">Base</option><option value="bnb">BNB Chain</option><option value="solana">Solana</option></select>
+<label>Chain</label>
+<div class="chain-grid" id="chainGrid">
+<button type="button" class="chain-logo active" data-chain="ethereum"><img alt="Ethereum logo" src="https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/info/logo.png">Ethereum</button>
+<button type="button" class="chain-logo" data-chain="bnb"><img alt="BNB logo" src="https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/smartchain/info/logo.png">BNB</button>
+<button type="button" class="chain-logo" data-chain="polygon"><img alt="Polygon logo" src="https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/polygon/info/logo.png">Polygon</button>
+<button type="button" class="chain-logo" data-chain="base"><img alt="Base logo" src="https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/base/info/logo.png">Base</button>
+<button type="button" class="chain-logo" data-chain="solana"><img alt="Solana logo" src="https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/solana/info/logo.png">Solana</button>
+<button type="button" class="chain-logo" data-chain="cardano"><img alt="Cardano ADA logo" src="https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/cardano/info/logo.png">Cardano ADA</button>
+<button type="button" class="chain-logo" data-chain="ton"><img alt="Telegram TON logo" src="https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ton/info/logo.png">Telegram TON</button>
+</div>
+<label for="chain">Selected chain</label>
+<select id="chain"><option value="ethereum">Ethereum</option><option value="polygon">Polygon</option><option value="base">Base</option><option value="bnb">BNB Chain</option><option value="solana">Solana</option><option value="cardano">Cardano ADA</option><option value="ton">Telegram TON</option></select>
 <div class="actions"><button class="btn" id="walletCheckBtn">Check Wallet NFTs</button></div>
 <p class="muted">Sources</p>
 <div class="actions">
