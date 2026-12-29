@@ -35,3 +35,23 @@ if (typeof document !== 'undefined') {
   });
 }
 if (typeof module !== 'undefined') module.exports = { safetyScore, riskLevel };
+
+const translations = {
+  en: { badge: 'English first · Global languages · Built in Bangladesh', lead: 'SafeStart is a beginner friendly NFT safety product that helps new users verify mint links, protect their wallet and make calmer spending decisions before real money is involved.', start: 'Start Safety Check', explore: 'Explore Features' },
+  bn: { badge: 'English main · Sob desher language · Bangladesh theke banano', lead: 'SafeStart holo beginner der jonno NFT safety product, jekhane mint link verify, wallet safety ar shanto bhabe spending decision neya jay.', start: 'Safety Check Suru Koro', explore: 'Features Dekho' },
+  hi: { badge: 'English first · Global languages · Built in Bangladesh', lead: 'SafeStart beginners ke liye NFT safety product hai jo mint link verify karne, wallet safe rakhne aur samajhdari se spending decision lene me madad karta hai.', start: 'Safety Check Shuru Karein', explore: 'Features Dekhein' },
+  ur: { badge: 'English first · Global languages · Built in Bangladesh', lead: 'SafeStart beginners ke liye NFT safety product hai jo mint link verify karne, wallet safe rakhne aur behtar spending decision lene me madad karta hai.', start: 'Safety Check Shuru Karein', explore: 'Features Dekhein' },
+  ar: { badge: 'English first · Global languages · Built in Bangladesh', lead: 'SafeStart is a beginner friendly NFT safety product for verifying mint links and protecting wallets.', start: 'Start Safety Check', explore: 'Explore Features' },
+  es: { badge: 'English first · Global languages · Built in Bangladesh', lead: 'SafeStart ayuda a los principiantes a verificar enlaces NFT, proteger su billetera y gastar con calma.', start: 'Iniciar revisión', explore: 'Ver funciones' },
+  fr: { badge: 'English first · Global languages · Built in Bangladesh', lead: 'SafeStart aide les débutants à vérifier les liens NFT, protéger leur portefeuille et dépenser calmement.', start: 'Commencer le contrôle', explore: 'Voir les fonctions' },
+  pt: { badge: 'English first · Global languages · Built in Bangladesh', lead: 'SafeStart ajuda iniciantes a verificar links NFT, proteger a carteira e gastar com calma.', start: 'Iniciar verificação', explore: 'Ver recursos' },
+  id: { badge: 'English first · Global languages · Built in Bangladesh', lead: 'SafeStart membantu pemula memeriksa tautan NFT, melindungi dompet, dan belanja dengan tenang.', start: 'Mulai Cek Keamanan', explore: 'Lihat Fitur' },
+  tr: { badge: 'English first · Global languages · Built in Bangladesh', lead: 'SafeStart, yeni başlayanların NFT bağlantılarını doğrulamasına ve cüzdanını korumasına yardımcı olur.', start: 'Güvenlik Kontrolünü Başlat', explore: 'Özellikleri Gör' }
+};
+if (typeof document !== 'undefined') {
+  const select = document.getElementById('language');
+  if (select) select.addEventListener('change', () => {
+    const dict = translations[select.value] || translations.en;
+    document.querySelectorAll('[data-i18n]').forEach(el => { const key = el.getAttribute('data-i18n'); if (dict[key]) el.textContent = dict[key]; });
+  });
+}
