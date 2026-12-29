@@ -226,6 +226,33 @@ body{top:0!important;position:static!important}
 </div>
 </section>
 
+<section id="nft-details" class="panel reveal">
+<div class="eyebrow">NFT Full Details</div>
+<h2>Check NFT token details before you buy or mint</h2>
+<p class="muted">Enter collection and token information to see a clear safety summary, marketplace availability and risk signals in one place.</p>
+<div class="checker">
+<div>
+<label for="collection">Collection name</label>
+<input id="collection" placeholder="Example NFT Collection">
+<label for="tokenId">Token ID</label>
+<input id="tokenId" placeholder="1234">
+<label for="contract">Contract address</label>
+<input id="contract" placeholder="0x...">
+<label for="marketplace">Marketplace link</label>
+<input id="marketplace" placeholder="https://opensea.io/assets/...">
+<label>Is this NFT available in the market?</label>
+<div class="choice-group"><label class="choice"><input type="radio" name="market" value="yes" checked><span>Yes, available</span></label><label class="choice"><input type="radio" name="market" value="no"><span>Not available</span></label><label class="choice"><input type="radio" name="market" value="unknown"><span>Not sure</span></label></div>
+<label>Is the collection verified?</label>
+<div class="choice-group"><label class="choice"><input type="radio" name="verified" value="yes"><span>Verified</span></label><label class="choice"><input type="radio" name="verified" value="unknown" checked><span>Not sure</span></label><label class="choice"><input type="radio" name="verified" value="no"><span>Not verified</span></label></div>
+<div class="actions"><button class="btn" id="nftCheckBtn">Check NFT Details</button></div>
+</div>
+<div class="panel result" id="nftResult">
+<div class="eyebrow">NFT Result</div>
+<h3>Full details will appear here</h3>
+<p class="muted">Collection, token ID, contract, marketplace availability, verified status and safety recommendation.</p>
+</div>
+</div>
+</section>
 <section class="reveal">
 <div class="eyebrow">How It Works</div><h2 data-i18n="howTitle">From confusion to confident first mint</h2>
 <div class="steps">

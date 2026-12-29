@@ -157,3 +157,26 @@ if (typeof document !== 'undefined') {
     newSelect.addEventListener('change', () => translatePage(newSelect.value));
   }
 }
+
+if (typeof document !== 'undefined') {
+  const nftBtn = document.getElementById('nftCheckBtn');
+  if (nftBtn) nftBtn.addEventListener('click', () => {
+    const collection = document.getElementById('collection').value || 'Unknown collection';
+    const tokenId = document.getElementById('tokenId').value || 'Not given';
+    const contract = document.getElementById('contract').value || 'Not given';
+    const marketplace = document.getElementById('marketplace').value || 'Not given';
+    const market = document.querySelector('input[name="market"]:checked').value;
+    const verified = document.querySelector('input[name="verified"]:checked').value;
+    let score = 100; const notes = [];
+    if (!/^0x[a-fA-F0-9]{40}$/.test(contract)) { score -= 25; notes.push('Contract address format is not valid. Verify it from the official collection page.'); }
+    if (!/^https:\/\//.test(marketplace)) { score -= 20; notes.push('Marketplace link is missing or not secure.'); }
+    if (market === 'no') { score -= 20; notes.push('This NFT is not available in the market. Do not pay outside a trusted marketplace.'); }
+    if (market === 'unknown') { score -= 10; notes.push('Check marketplace availability before buying.'); }
+    if (verified === 'no') { score -= 30; notes.push('Collection is not verified. Fake collection risk is high.'); }
+    if (verified === 'unknown') { score -= 15; notes.push('Verify the collection badge and official links.'); }
+    if (score < 0) score = 0;
+    const level = score >= 80 ? 'Low Risk' : score >= 50 ? 'Medium Risk' : 'High Risk';
+    const cls = score >= 80 ? 'risk-low' : score >= 50 ? 'risk-medium' : 'risk-high';
+    document.getElementById('nftResult').innerHTML = '<div class="eyebrow">NFT Full Details</div><div class="result-score score-pop">' + score + ' / 100</div><div class="risk ' + cls + '">' + level + '</div><ul><li><strong>Collection:</strong> ' + collection + '</li><li><strong>Token ID:</strong> ' + tokenId + '</li><li><strong>Contract:</strong> ' + contract + '</li><li><strong>Marketplace:</strong> ' + marketplace + '</li><li><strong>Market available:</strong> ' + market + '</li><li><strong>Verified:</strong> ' + verified + '</li></ul><p class="muted">Safety notes:</p><ul>' + (notes.length ? notes.map(n => '<li>' + n + '</li>').join('') : '<li>Basic NFT details look safer. Still verify official links before buying.</li>') + '</ul>';
+  });
+}
