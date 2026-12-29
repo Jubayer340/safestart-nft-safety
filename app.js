@@ -119,3 +119,41 @@ if (typeof document !== 'undefined') {
     });
   }
 }
+
+// Real full page translation without Google bar
+if (typeof document !== 'undefined') {
+  const originalTexts = [];
+  function collectTexts() {
+    if (originalTexts.length) return;
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const parent = node.parentElement;
+        if (!parent || parent.closest('.notranslate') || parent.closest('#language') || parent.closest('script') || parent.closest('style')) return NodeFilter.FILTER_REJECT;
+        return node.textContent.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    let node;
+    while ((node = walker.nextNode())) originalTexts.push({ node, text: node.textContent });
+  }
+  async function translateText(text, lang) {
+    const url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text) + '&langpair=en|' + encodeURIComponent(lang);
+    const res = await fetch(url);
+    const data = await res.json();
+    return data && data.responseData && data.responseData.translatedText ? data.responseData.translatedText : text;
+  }
+  async function translatePage(lang) {
+    collectTexts();
+    if (lang === 'en') { originalTexts.forEach(item => item.node.textContent = item.text); return; }
+    for (const item of originalTexts) {
+      const trimmed = item.text.trim();
+      if (trimmed.length < 2) continue;
+      try { item.node.textContent = item.text.replace(trimmed, await translateText(trimmed, lang)); } catch (e) {}
+    }
+  }
+  const realLang = document.getElementById('language');
+  if (realLang) {
+    const newSelect = realLang.cloneNode(true);
+    realLang.replaceWith(newSelect);
+    newSelect.addEventListener('change', () => translatePage(newSelect.value));
+  }
+}
