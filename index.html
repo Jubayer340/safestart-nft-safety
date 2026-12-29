@@ -230,7 +230,7 @@ body{background:radial-gradient(circle at 12% 0%,rgba(53,208,127,.20),transparen
 .water-bar{width:180px;height:8px;margin:26px auto 0;border-radius:999px;background:linear-gradient(90deg,transparent,#b9f3d0,#35d07f,#b9f3d0,transparent);background-size:200% 100%;animation:waterFlow 2s linear infinite;box-shadow:0 0 24px rgba(53,208,127,.55)}
 @keyframes waterFlow{from{background-position:200% 0}to{background-position:-200% 0}}
 .support-avatar{background:radial-gradient(circle,#000 0 38%,#020805 39% 52%,transparent 53%),conic-gradient(from 0deg,transparent,#35d07f,#b9f3d0,transparent,#0f7a45,transparent);box-shadow:0 0 0 5px rgba(53,208,127,.12),0 0 42px rgba(53,208,127,.75),inset 0 0 24px #000}
-</style>
+.water-bar{width:8px;height:120px;margin:18px auto 0;background:linear-gradient(180deg,transparent,#35d07f,#b9f3d0,transparent);background-size:100% 200%;animation:waterUp 1.8s linear infinite}@keyframes waterUp{from{background-position:0 200%}to{background-position:0 -200%}}</style>
 </head>
 <body>
 <div class="splash notranslate" id="splash"><div class="splash-inner"><div class="splash-logo"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11C7.4 20.4 4 16 4 11V5l8-3z" fill="white"/><path d="M8.5 12.2l2.3 2.3 4.7-5" stroke="#0f7a45" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="splash-name">Safe<span>Start</span></div><div class="splash-sub">NFT Safety Starter</div><div class="swipe-hint">Swipe up or tap arrow to enter</div><button class="swipe-btn" id="swipeBtn" aria-label="Enter SafeStart">↑</button><div class="water-bar"></div></div></div><header class="nav"><div class="nav-inner">
