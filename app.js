@@ -281,3 +281,15 @@ if (typeof document !== 'undefined') {
   let i2 = 0;
   if (bubble2) setInterval(() => { i2 = (i2 + 1) % msgs2.length; bubble2.textContent = msgs2[i2]; }, 6000);
 }
+
+if (typeof document !== 'undefined') {
+  const dragAvatar = document.getElementById('supportAvatar');
+  const dragBubble = document.getElementById('avatarBubble');
+  const dragPanel = document.getElementById('supportPanel');
+  if (dragAvatar) {
+    let dragging = false, moved = false, offsetX = 0, offsetY = 0;
+    dragAvatar.addEventListener('pointerdown', e => { dragging = true; moved = false; const r = dragAvatar.getBoundingClientRect(); offsetX = e.clientX - r.left; offsetY = e.clientY - r.top; dragAvatar.setPointerCapture(e.pointerId); });
+    dragAvatar.addEventListener('pointermove', e => { if (!dragging) return; moved = true; const x = Math.max(8, Math.min(innerWidth - 66, e.clientX - offsetX)); const y = Math.max(8, Math.min(innerHeight - 66, e.clientY - offsetY)); dragAvatar.style.left = x + 'px'; dragAvatar.style.top = y + 'px'; dragAvatar.style.bottom = 'auto'; if (dragBubble) { dragBubble.style.left = (x + 64) + 'px'; dragBubble.style.top = y + 'px'; dragBubble.style.bottom = 'auto'; } if (dragPanel) { dragPanel.style.left = x + 'px'; dragPanel.style.top = (y + 68) + 'px'; dragPanel.style.bottom = 'auto'; } });
+    dragAvatar.addEventListener('pointerup', () => { dragging = false; if (!moved && dragPanel) dragPanel.classList.toggle('open'); });
+  }
+}

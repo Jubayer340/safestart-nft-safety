@@ -218,6 +218,11 @@ html{scroll-behavior:smooth}
 .support-avatar{width:54px;height:62px;left:12px;bottom:12px}
 .avatar-bubble{left:72px;bottom:52px;max-width:170px;font-size:12px;line-height:1.35;padding:9px 11px;border-radius:14px}
 .support-panel{left:12px;bottom:84px}
+
+.support-avatar{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle,#000 0 34%,#07140d 35% 48%,#35d07f 49% 54%,transparent 55%);box-shadow:0 0 0 6px rgba(53,208,127,.14),0 0 34px rgba(53,208,127,.65);cursor:grab;touch-action:none;animation:blackHoleSpin 5s linear infinite}
+.support-avatar svg{display:none}
+@keyframes blackHoleSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.avatar-bubble{font-size:11px;max-width:150px}
 </style>
 </head>
 <body>
