@@ -28,7 +28,10 @@ if (typeof document !== 'undefined') {
         amount: document.getElementById('amount').value
       });
       const notes = result.notes.length ? result.notes : ['Basic safety checks passed.', 'Start with a small amount and keep your main wallet separate.'];
-      content.innerHTML = '<div class="eyebrow">Safety Result</div><div class="result-score">' + result.score + ' / 100</div><div class="risk">' + riskLevel(result.score) + '</div><p class="muted">Recommended next steps:</p><ul>' + notes.map(n => '<li>' + n + '</li>').join('') + '</ul>';
+      const level = riskLevel(result.score);
+      const cls = result.score >= 80 ? 'risk-low' : result.score >= 50 ? 'risk-medium' : 'risk-high';
+      content.innerHTML = '<div class="eyebrow">Safety Result</div><div class="result-score score-pop"><span id="scoreNum">0</span> / 100</div><div class="risk ' + cls + '">' + level + '</div><p class="muted">Recommended next steps:</p><ul>' + notes.map(n => '<li>' + n + '</li>').join('') + '</ul>';
+      let current = 0; const target = result.score; const timer = setInterval(() => { current += Math.max(1, Math.ceil(target / 28)); if (current >= target) { current = target; clearInterval(timer); } const el = document.getElementById('scoreNum'); if (el) el.textContent = current; }, 28);
       loading.style.display = 'none';
       content.style.display = 'block';
     }, 900);
@@ -79,7 +82,7 @@ const pageTranslations = {
 };
 if (typeof document !== 'undefined') {
   const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    entries.forEach(entry => { entry.target.classList.toggle('visible', entry.isIntersecting); });
   }, { threshold: 0.12 });
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   const select2 = document.getElementById('language');
@@ -87,5 +90,14 @@ if (typeof document !== 'undefined') {
     const dict = pageTranslations[select2.value];
     if (!dict) return;
     document.querySelectorAll('[data-i18n]').forEach(el => { const key = el.getAttribute('data-i18n'); if (dict[key]) el.textContent = dict[key]; });
+  });
+}
+
+
+if (typeof document !== 'undefined') {
+  const langSelect = document.getElementById('language');
+  if (langSelect) langSelect.addEventListener('change', () => {
+    const combo = document.querySelector('.goog-te-combo');
+    if (combo) { combo.value = langSelect.value; combo.dispatchEvent(new Event('change')); }
   });
 }
