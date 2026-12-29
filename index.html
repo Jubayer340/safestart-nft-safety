@@ -233,7 +233,7 @@ body{background:radial-gradient(circle at 12% 0%,rgba(53,208,127,.20),transparen
 .water-bar{width:8px;height:120px;margin:18px auto 0;background:linear-gradient(180deg,transparent,#35d07f,#b9f3d0,transparent);background-size:100% 200%;animation:waterUp 1.8s linear infinite}@keyframes waterUp{from{background-position:0 200%}to{background-position:0 -200%}}
 .swipe-wrap{position:relative;width:90px;height:190px;margin:24px auto 0}
 .swipe-wrap .water-bar{position:absolute;left:50%;top:0;transform:translateX(-50%);height:190px;margin:0}
-.swipe-wrap .swipe-btn{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);margin:0;animation:bounceCenter 1.6s ease-in-out infinite;z-index:5;pointer-events:auto}.splash:before,.splash:after,.water-bar{pointer-events:none}.swipe-wrap{z-index:5;background:rgba(11,32,21,.72);backdrop-filter:blur(6px)}
+.swipe-wrap .swipe-btn{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);margin:0;animation:bounceCenter 1.6s ease-in-out infinite;z-index:5;pointer-events:auto}.splash:before,.splash:after,.water-bar{pointer-events:none}.swipe-wrap{z-index:5;background:transparent!important;box-shadow:none!important;background:rgba(11,32,21,.72);backdrop-filter:blur(6px)}
 </style>
 </head>
 <body>
@@ -427,7 +427,7 @@ body{background:radial-gradient(circle at 12% 0%,rgba(53,208,127,.20),transparen
 <div id="google_translate_element"></div></main>
 <script>function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:"en",autoDisplay:false},"google_translate_element");}</script><script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
-<button class="support-avatar notranslate" id="supportAvatar" aria-label="Support help">
+<button class="support-avatar notranslate" id="supportAvatar" aria-label="Support help" onclick="document.getElementById('supportPanel').classList.toggle('open')">
 <svg viewBox="0 0 100 110" fill="none">
 <rect x="28" y="18" width="44" height="38" rx="14" fill="#0b2015" stroke="#35d07f" stroke-width="3"/>
 <circle cx="41" cy="36" r="5" fill="#35d07f"/><circle cx="59" cy="36" r="5" fill="#35d07f"/>
