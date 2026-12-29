@@ -227,7 +227,7 @@ if (typeof document !== 'undefined') {
     splash.addEventListener('touchstart', e => startY = e.touches[0].clientY, { passive: true });
     splash.addEventListener('touchend', e => { if (startY !== null && startY - e.changedTouches[0].clientY > 50) enterSite(); });
     splash.addEventListener('click', enterSite);
-    setTimeout(enterSite, 6000);
+    
   }
   const langBtn = document.getElementById('langBtn');
   const langPanel = document.getElementById('langPanel');
@@ -273,4 +273,11 @@ if (typeof document !== 'undefined') {
   const messages = ['Hello, need help? Click me', 'Stay safe, check before you mint', 'Need support? Click me', 'Not sure about an NFT? Click me', 'SafeStart is here to help'];
   let msgIndex = 0;
   if (bubble) setInterval(() => { msgIndex = (msgIndex + 1) % messages.length; bubble.textContent = messages[msgIndex]; bubble.style.animation = 'none'; void bubble.offsetWidth; bubble.style.animation = ''; }, 6000);
+}
+
+if (typeof document !== 'undefined') {
+  const bubble2 = document.getElementById('avatarBubble');
+  const msgs2 = ['Hello, need help? Click me', 'Stay safe, check before you mint', 'Need support? Click me', 'Not sure about an NFT? Click me'];
+  let i2 = 0;
+  if (bubble2) setInterval(() => { i2 = (i2 + 1) % msgs2.length; bubble2.textContent = msgs2[i2]; }, 6000);
 }
