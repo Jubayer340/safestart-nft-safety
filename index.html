@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafeStart NFT Safety Starter</title>
+<style>
+body{font-family:system-ui,Arial,sans-serif;margin:0;background:#07140f;color:#eef7f1}
+main{max-width:920px;margin:auto;padding:32px 20px}
+.card{background:#0e2419;border:1px solid #1f4d35;border-radius:16px;padding:20px;margin:16px 0}
+button{background:#22c55e;color:#04120a;border:0;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #2b6a49;background:#07140f;color:#eef7f1;margin:8px 0 14px}
+.small{color:#b7d8c3}
+</style>
+</head>
+<body>
+<main>
+<h1>SafeStart NFT Safety Starter</h1>
+<p>SafeStart helps Bengali and English beginners check NFT mint pages, wallet safety and spending risk before they connect a wallet.</p>
+<section class="card">
+<h2>NFT mint safety check</h2>
+<label>Mint page link</label>
+<input id="url" placeholder="Paste mint page link">
+<label>Does the page ask for seed phrase</label>
+<select id="seed"><option value="no">No</option><option value="yes">Yes</option></select>
+<label>Is the collection link from the official account</label>
+<select id="official"><option value="yes">Yes</option><option value="no">No</option><option value="unknown">Not sure</option></select>
+<label>How much money are you ready to risk in USD</label>
+<input id="amount" type="number" value="20" min="0">
+<button id="check">Check safety</button>
+<p id="result" class="small"></p>
+</section>
+<section class="card">
+<h2>Beginner safety rules</h2>
+<ul>
+<li>Never share seed phrase with any site or person</li>
+<li>Check official links from the project account</li>
+<li>Start with testnet or a very small amount</li>
+<li>Use cooling off time before expensive mint</li>
+<li>Keep a separate wallet for minting</li>
+</ul>
+</section>
+<section class="card">
+<h2>বাংলা গাইড</h2>
+<p>নতুনদের জন্য সহজ নিয়ম হলো সিড ফ্রেজ কাউকে না দেওয়া, অফিসিয়াল লিংক যাচাই করা, প্রথমে ছোট পরিমাণে শুরু করা এবং তাড়াহুড়া করে মিন্ট না করা।</p>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
