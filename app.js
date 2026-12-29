@@ -254,7 +254,7 @@ if (typeof document !== 'undefined') {
 if (typeof document !== 'undefined') {
   const avatar = document.getElementById('supportAvatar');
   const panel = document.getElementById('supportPanel');
-  if (avatar && panel) 
+  if (avatar && panel) {} 
 }
 
 if (typeof document !== 'undefined' && typeof location !== 'undefined') {
@@ -297,5 +297,5 @@ if (typeof document !== 'undefined') {
 if (typeof document !== 'undefined') {
   const bh = document.getElementById('supportAvatar');
   const sp = document.getElementById('supportPanel');
-  if (bh && sp) bh.addEventListener('click', () => sp.classList.toggle('open'));
+  
 }
