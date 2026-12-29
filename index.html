@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SafeStart | NFT Safety Starter</title>
-<meta name="description" content="SafeStart helps beginners check NFT mint safety before connecting a wallet. English first, with Bangla support.">
+<meta name="description" content="SafeStart helps beginners check NFT mint safety before connecting a wallet, with global language support.">
 <style>
 *{box-sizing:border-box}
 :root{--bg:#050f0a;--panel:#0b2015;--panel2:#102b1d;--line:#1f4d35;--green:#35d07f;--mint:#b9f3d0;--text:#f4fff7;--muted:#b7d8c3}
@@ -65,18 +65,18 @@ input,select{width:100%;padding:15px;border-radius:15px;border:1px solid #2b6a49
 .faq{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .cta{text-align:center;padding:42px}
 .footer{margin-top:48px;border-top:1px solid var(--line);padding-top:24px;color:var(--muted);line-height:1.7;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-@media(max-width:860px){.hero,.checker,.grid,.steps,.faq,.stats{grid-template-columns:1fr}.hero{padding:28px}.nav-links{display:none}}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:none}.reveal:nth-child(2){transition-delay:.08s}.reveal:nth-child(3){transition-delay:.16s}.reveal:nth-child(4){transition-delay:.24s}@media(max-width:860px){.hero,.checker,.grid,.steps,.faq,.stats{grid-template-columns:1fr}.hero{padding:28px}.nav-links{display:none}}
 </style>
 </head>
 <body>
 <header class="nav"><div class="nav-inner">
 <a class="brand" href="#"><span class="logo"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11C7.4 20.4 4 16 4 11V5l8-3z" fill="white" opacity=".95"/><path d="M8.5 12.2l2.3 2.3 4.7-5" stroke="#0f7a45" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><span class="brand-name">Safe<span>Start</span></span><span class="brand-sub">NFT Safety Starter</span></span></a>
-<select id="language" aria-label="Language" style="width:auto;padding:10px 12px;border-radius:12px"><option value="en">English</option><option value="bn">বাংলা</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="ar">العربية</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="id">Indonesia</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="ru">Русский</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="vi">Tiếng Việt</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="fil">Filipino</option><option value="fa">فارسی</option><option value="ps">پښتو</option><option value="si">සිංහල</option><option value="ne">नेपाली</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="ml">മലയാളം</option><option value="kn">ಕನ್ನಡ</option><option value="mr">मराठी</option><option value="gu">ગુજરાતી</option><option value="pa">ਪੰਜਾਬੀ</option><option value="sw">Kiswahili</option><option value="ha">Hausa</option><option value="yo">Yorùbá</option><option value="am">አማርኛ</option><option value="uk">Українська</option><option value="ro">Română</option><option value="el">Ελληνικά</option><option value="cs">Čeština</option><option value="hu">Magyar</option><option value="sv">Svenska</option><option value="no">Norsk</option><option value="da">Dansk</option><option value="fi">Suomi</option><option value="he">עברית</option></select><nav class="nav-links"><a href="#features">Features</a><a href="#check">Safety Check</a><a href="#roadmap">Roadmap</a><a href="#faq">FAQ</a></nav>
+<select id="language" aria-label="Language" style="width:auto;padding:10px 12px;border-radius:12px"><option value="en">English</option><option value="bn">বাংলা</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="ar">العربية</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="id">Indonesia</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="ru">Русский</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="vi">Tiếng Việt</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="fil">Filipino</option><option value="fa">فارسی</option><option value="ps">پښتو</option><option value="si">සිංහල</option><option value="ne">नेपाली</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="ml">മലയാളം</option><option value="kn">ಕನ್ನಡ</option><option value="mr">मराठी</option><option value="gu">ગુજરાતી</option><option value="pa">ਪੰਜਾਬੀ</option><option value="sw">Kiswahili</option><option value="ha">Hausa</option><option value="yo">Yorùbá</option><option value="am">አማርኛ</option><option value="uk">Українська</option><option value="ro">Română</option><option value="el">Ελληνικά</option><option value="cs">Čeština</option><option value="hu">Magyar</option><option value="sv">Svenska</option><option value="no">Norsk</option><option value="da">Dansk</option><option value="fi">Suomi</option><option value="he">עברית</option></select><nav class="nav-links"><a href="#features" data-i18n="features">Features</a><a href="#check" data-i18n="safetyCheck">Safety Check</a><a href="#roadmap" data-i18n="roadmap">Roadmap</a><a href="#faq" data-i18n="faq">FAQ</a></nav>
 </div></header>
 <main>
-<div class="hero">
+<div class="reveal hero">
 <div>
-<div class="badge"><span data-i18n="badge">English first · Global languages · Built in Bangladesh</span></div>
+<div class="badge"><span data-i18n="badge">Global product · 47 languages · Built in Bangladesh</span></div>
 <h1><span class="layer">Check before</span><span class="layer">you mint.</span>Learn before you risk.</h1>
 <p class="lead" data-i18n="lead">SafeStart is a beginner friendly NFT safety product that helps new users verify mint links, protect their wallet and make calmer spending decisions before real money is involved.</p>
 <div class="actions"><a class="btn" href="#check" data-i18n="start">Start Safety Check</a><a class="btn secondary" href="#features" data-i18n="explore">Explore Features</a></div>
@@ -88,28 +88,28 @@ input,select{width:100%;padding:15px;border-radius:15px;border:1px solid #2b6a49
 </div>
 </div>
 
-<div class="stats">
-<div class="stat"><b>4</b><span>simple safety questions</span></div>
-<div class="stat"><b>100</b><span>point safety score</span></div>
-<div class="stat"><b>47</b><span>global languages</span></div>
-<div class="stat"><b>0</b><span>wallet connection needed</span></div>
+<div class="reveal stats">
+<div class="stat reveal"><b>4</b><span>simple safety questions</span></div>
+<div class="stat reveal"><b>100</b><span>point safety score</span></div>
+<div class="stat reveal"><b>47</b><span>global languages</span></div>
+<div class="stat reveal"><b>0</b><span>wallet connection needed</span></div>
 </div>
 
 <section id="features">
-<div class="eyebrow">Features</div><h2>Everything a beginner needs before the first mint</h2>
+<div class="eyebrow">Features</div><h2 data-i18n="featuresTitle">Everything a beginner needs before the first mint</h2>
 <p class="muted">Clear product points, written for international clients and new Web3 users.</p>
 <div class="grid">
-<div class="card"><div class="icon">01</div><h3>Fake Mint Detection</h3><p>Identify warning signs such as seed phrase requests, unofficial links and pressure tactics.</p></div>
-<div class="card"><div class="icon">02</div><h3>Wallet Safety</h3><p>Teach separate mint wallets, testnet practice and small first transactions.</p></div>
-<div class="card"><div class="icon">03</div><h3>Responsible Spending</h3><p>Set limits, use cooling off time and avoid hype driven decisions.</p></div>
-<div class="card"><div class="icon">04</div><h3>English First Guidance</h3><p>Professional English copy for global users, with Bangla support where it helps most.</p></div>
-<div class="card"><div class="icon">05</div><h3>Scam Examples</h3><p>Show real patterns of fake mint pages, phishing links and social engineering.</p></div>
-<div class="card"><div class="icon">06</div><h3>Community Trust</h3><p>Give projects and communities one simple safety link to share with new members.</p></div>
+<div class="card reveal"><div class="icon">01</div><h3>Fake Mint Detection</h3><p>Identify warning signs such as seed phrase requests, unofficial links and pressure tactics.</p></div>
+<div class="card reveal"><div class="icon">02</div><h3>Wallet Safety</h3><p>Teach separate mint wallets, testnet practice and small first transactions.</p></div>
+<div class="card reveal"><div class="icon">03</div><h3>Responsible Spending</h3><p>Set limits, use cooling off time and avoid hype driven decisions.</p></div>
+<div class="card reveal"><div class="icon">04</div><h3>Global Language Support</h3><p>Professional global copy with language support for users around the world.</p></div>
+<div class="card reveal"><div class="icon">05</div><h3>Scam Examples</h3><p>Show real patterns of fake mint pages, phishing links and social engineering.</p></div>
+<div class="card reveal"><div class="icon">06</div><h3>Community Trust</h3><p>Give projects and communities one simple safety link to share with new members.</p></div>
 </div>
 </section>
 
 <section id="check">
-<div class="eyebrow">Live Safety Check</div><h2>Try the product experience</h2>
+<div class="eyebrow">Live Safety Check</div><h2 data-i18n="tryTitle">Try the product experience</h2>
 <p class="muted">Answer four questions and receive a professional English safety result.</p>
 <div class="checker">
 <div class="panel">
@@ -135,60 +135,60 @@ input,select{width:100%;padding:15px;border-radius:15px;border:1px solid #2b6a49
 </div>
 </section>
 
-<section>
-<div class="eyebrow">How It Works</div><h2>From confusion to confident first mint</h2>
+<section class="reveal">
+<div class="eyebrow">How It Works</div><h2 data-i18n="howTitle">From confusion to confident first mint</h2>
 <div class="steps">
-<div class="step"><div class="num">1</div><h3>Paste Link</h3><p>Start with the exact mint page you are about to trust.</p></div>
-<div class="step"><div class="num">2</div><h3>Answer Questions</h3><p>Seed phrase, official source and spending amount.</p></div>
-<div class="step"><div class="num">3</div><h3>Receive Score</h3><p>See risk clearly with reasons, not fear.</p></div>
-<div class="step"><div class="num">4</div><h3>Act Safely</h3><p>Verify, slow down, test small or walk away.</p></div>
+<div class="step reveal"><div class="num">1</div><h3>Paste Link</h3><p>Start with the exact mint page you are about to trust.</p></div>
+<div class="step reveal"><div class="num">2</div><h3>Answer Questions</h3><p>Seed phrase, official source and spending amount.</p></div>
+<div class="step reveal"><div class="num">3</div><h3>Receive Score</h3><p>See risk clearly with reasons, not fear.</p></div>
+<div class="step reveal"><div class="num">4</div><h3>Act Safely</h3><p>Verify, slow down, test small or walk away.</p></div>
 </div>
 </section>
 
-<section>
-<div class="eyebrow">Why SafeStart</div><h2>Safety education at the moment of risk</h2>
+<section class="reveal">
+<div class="eyebrow">Why SafeStart</div><h2 data-i18n="whyTitle">Safety education at the moment of risk</h2>
 <p class="muted">New users do not lose money because they are careless. They lose money because clear safety education is missing when a mint page asks them to connect a wallet. SafeStart brings that education into the journey itself.</p>
 <div class="grid">
-<div class="card"><h3>For Beginners</h3><p>Simple language, clear score and practical next steps.</p></div>
-<div class="card"><h3>For Communities</h3><p>A trusted safety link for Discord, Telegram and X communities.</p></div>
-<div class="card"><h3>For Projects</h3><p>Reduce fake mint damage and build stronger user trust.</p></div>
+<div class="card reveal"><h3>For Beginners</h3><p>Simple language, clear score and practical next steps.</p></div>
+<div class="card reveal"><h3>For Communities</h3><p>A trusted safety link for Discord, Telegram and X communities.</p></div>
+<div class="card reveal"><h3>For Projects</h3><p>Reduce fake mint damage and build stronger user trust.</p></div>
 </div>
 </section>
 
 <section id="roadmap">
-<div class="eyebrow">Roadmap</div><h2>From public proof to complete safety product</h2>
+<div class="eyebrow">Roadmap</div><h2 data-i18n="roadmapTitle">From public proof to complete safety product</h2>
 <div class="steps">
-<div class="step"><div class="num">1</div><h3>Safety Checker</h3><p>Mint score, wallet rules and beginner guidance.</p></div>
-<div class="step"><div class="num">2</div><h3>Scam Library</h3><p>Fake mint and phishing examples explained simply.</p></div>
-<div class="step"><div class="num">3</div><h3>Testnet Practice</h3><p>Practice safely before real money is involved.</p></div>
-<div class="step"><div class="num">4</div><h3>Community Reports</h3><p>Users report risky pages and protect others.</p></div>
+<div class="step reveal"><div class="num">1</div><h3>Safety Checker</h3><p>Mint score, wallet rules and beginner guidance.</p></div>
+<div class="step reveal"><div class="num">2</div><h3>Scam Library</h3><p>Fake mint and phishing examples explained simply.</p></div>
+<div class="step reveal"><div class="num">3</div><h3>Testnet Practice</h3><p>Practice safely before real money is involved.</p></div>
+<div class="step reveal"><div class="num">4</div><h3>Community Reports</h3><p>Users report risky pages and protect others.</p></div>
 </div>
 </section>
 
-<section class="panel">
-<div class="eyebrow">Bangla Support</div><h2>বাংলা সহায়তা</h2>
-<p class="muted">SafeStart is English first for global clients. Bangla support helps Bangladeshi beginners understand the most important safety rules in their own language.</p>
-<p class="muted">সিড ফ্রেজ কাউকে দেবেন না। অফিসিয়াল লিংক যাচাই করুন। প্রথমে ছোট পরিমাণে শুরু করুন। তাড়াহুড়া করে মিন্ট করবেন না।</p>
+<section class="reveal panel">
+<div class="eyebrow">Global Language Support</div><h2>Global Languages</h2>
+<p class="muted">SafeStart is built for global clients and beginners, with language support for users around the world.</p>
+<p class="muted">Never share your seed phrase. Verify official links. Start small. Do not mint in a hurry.</p>
 </section>
 
 <section id="faq">
-<div class="eyebrow">FAQ</div><h2>Common questions</h2>
+<div class="eyebrow">FAQ</div><h2 data-i18n="faqTitle">Common questions</h2>
 <div class="faq">
-<div class="card"><h3>Does SafeStart connect my wallet?</h3><p>No. This demo teaches safety without wallet connection or signing.</p></div>
-<div class="card"><h3>Who is SafeStart for?</h3><p>Beginners entering NFT, gaming and Web3, plus communities that onboard them.</p></div>
-<div class="card"><h3>Is SafeStart a company?</h3><p>SafeStart is an idea stage project by Jubayer Hossain from Bangladesh.</p></div>
-<div class="card"><h3>What is the goal?</h3><p>Help new users avoid scams and build confidence before spending real money.</p></div>
+<div class="card reveal"><h3>Does SafeStart connect my wallet?</h3><p>No. This demo teaches safety without wallet connection or signing.</p></div>
+<div class="card reveal"><h3>Who is SafeStart for?</h3><p>Beginners entering NFT, gaming and Web3, plus communities that onboard them.</p></div>
+<div class="card reveal"><h3>Is SafeStart a company?</h3><p>SafeStart is an idea stage project by Jubayer Hossain from Bangladesh.</p></div>
+<div class="card reveal"><h3>What is the goal?</h3><p>Help new users avoid scams and build confidence before spending real money.</p></div>
 </div>
 </section>
 
-<section class="panel cta">
+<section class="reveal panel cta">
 <div class="eyebrow">SafeStart</div>
-<h2>Build trust before the first transaction</h2>
+<h2 data-i18n="ctaTitle">Build trust before the first transaction</h2>
 <p class="muted">A safer first step for NFT beginners, communities and projects.</p>
 <div class="actions" style="justify-content:center"><a class="btn" href="#check">Try Safety Check</a></div>
 </section>
 
-<div class="footer"><span>SafeStart · NFT Safety Starter</span><span>Built by Jubayer Hossain · Bangladesh · English first with global language support</span></div>
+<div class="footer"><span>SafeStart · NFT Safety Starter</span><span>Built by Jubayer Hossain · Bangladesh · Global language support</span></div>
 </main>
 <script src="app.js"></script>
 </body>
