@@ -253,6 +253,32 @@ body{top:0!important;position:static!important}
 </div>
 </div>
 </section>
+<section id="wallet-nft" class="panel reveal">
+<div class="eyebrow">Wallet NFT Check</div>
+<h2>See wallet NFTs, spam risk and market details</h2>
+<p class="muted">Paste a public wallet address to review NFT count, possible spam, listed status, floor price signals, holders and official source links. Never enter seed phrase or private key.</p>
+<div class="checker">
+<div>
+<label for="walletAddress">Wallet address</label>
+<input id="walletAddress" placeholder="0x... public wallet address">
+<label for="chain">Chain</label>
+<select id="chain"><option value="ethereum">Ethereum</option><option value="polygon">Polygon</option><option value="base">Base</option><option value="bnb">BNB Chain</option><option value="solana">Solana</option></select>
+<div class="actions"><button class="btn" id="walletCheckBtn">Check Wallet NFTs</button></div>
+<p class="muted">Sources</p>
+<div class="actions">
+<a class="btn secondary" target="_blank" href="https://opensea.io">OpenSea</a>
+<a class="btn secondary" target="_blank" href="https://blur.io">Blur</a>
+<a class="btn secondary" target="_blank" href="https://magiceden.io">Magic Eden</a>
+<a class="btn secondary" target="_blank" href="https://etherscan.io">Etherscan</a>
+</div>
+</div>
+<div class="panel result" id="walletResult">
+<div class="eyebrow">Wallet Result</div>
+<h3>NFT details will appear here</h3>
+<p class="muted">Total NFTs, real or spam signals, listed status, floor price, buyers, sellers, holders and official links.</p>
+</div>
+</div>
+</section>
 <section class="reveal">
 <div class="eyebrow">How It Works</div><h2 data-i18n="howTitle">From confusion to confident first mint</h2>
 <div class="steps">

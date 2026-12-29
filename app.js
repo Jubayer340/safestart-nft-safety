@@ -180,3 +180,32 @@ if (typeof document !== 'undefined') {
     document.getElementById('nftResult').innerHTML = '<div class="eyebrow">NFT Full Details</div><div class="result-score score-pop">' + score + ' / 100</div><div class="risk ' + cls + '">' + level + '</div><ul><li><strong>Collection:</strong> ' + collection + '</li><li><strong>Token ID:</strong> ' + tokenId + '</li><li><strong>Contract:</strong> ' + contract + '</li><li><strong>Marketplace:</strong> ' + marketplace + '</li><li><strong>Market available:</strong> ' + market + '</li><li><strong>Verified:</strong> ' + verified + '</li></ul><p class="muted">Safety notes:</p><ul>' + (notes.length ? notes.map(n => '<li>' + n + '</li>').join('') : '<li>Basic NFT details look safer. Still verify official links before buying.</li>') + '</ul>';
   });
 }
+
+if (typeof document !== 'undefined') {
+  const walletBtn = document.getElementById('walletCheckBtn');
+  if (walletBtn) walletBtn.addEventListener('click', async () => {
+    const address = document.getElementById('walletAddress').value.trim();
+    const chain = document.getElementById('chain').value;
+    const box = document.getElementById('walletResult');
+    if (!address) { box.innerHTML = '<div class="eyebrow">Wallet Result</div><h3>Enter a public wallet address</h3><p class="muted">Never enter seed phrase or private key.</p>'; return; }
+    box.innerHTML = '<div class="eyebrow">Wallet Result</div><h3>Checking wallet NFTs...</h3><p class="muted">Reading public NFT data and market source links.</p>';
+    let items = [];
+    try {
+      const bases = { ethereum:'https://eth.blockscout.com', polygon:'https://polygon.blockscout.com', base:'https://base.blockscout.com', bnb:'https://bsc.blockscout.com' };
+      if (bases[chain]) {
+        const res = await fetch(bases[chain] + '/api/v2/addresses/' + address + '/nft');
+        const data = await res.json();
+        items = data.items || [];
+      }
+    } catch (e) {}
+    const spamWords = ['claim','airdrop','free','reward','bonus','visit','winner','gift'];
+    const spam = items.filter(i => spamWords.some(w => JSON.stringify(i).toLowerCase().includes(w)));
+    const real = items.length - spam.length;
+    const explorer = chain === 'solana' ? 'https://solscan.io/account/' + address : 'https://etherscan.io/address/' + address;
+    box.innerHTML = '<div class="eyebrow">Wallet NFT Full Details</div>' +
+      '<div class="stats"><div class="stat"><strong>' + items.length + '</strong><span>Total NFTs found</span></div><div class="stat"><strong>' + real + '</strong><span>Possible real</span></div><div class="stat"><strong>' + spam.length + '</strong><span>Possible spam</span></div><div class="stat"><strong>' + chain + '</strong><span>Chain</span></div></div>' +
+      '<ul><li><strong>Wallet:</strong> ' + address + '</li><li><strong>Listed:</strong> Check marketplace source links below for live listed status.</li><li><strong>Floor price:</strong> Live floor needs marketplace data, open OpenSea or Blur source.</li><li><strong>Buyers / Sellers / Holders:</strong> Open collection page from source links for live holder and trade counts.</li></ul>' +
+      '<p class="muted">Official sources</p><div class="actions"><a class="btn secondary" target="_blank" href="https://opensea.io/' + address + '">OpenSea</a><a class="btn secondary" target="_blank" href="https://blur.io">Blur</a><a class="btn secondary" target="_blank" href="https://magiceden.io">Magic Eden</a><a class="btn secondary" target="_blank" href="' + explorer + '">Explorer</a></div>' +
+      (items.length ? '<p class="muted">NFT list preview</p><ul>' + items.slice(0,10).map(i => '<li>' + ((i.token && (i.token.name || i.token.symbol)) || i.id || 'NFT') + '</li>').join('') + '</ul>' : '<p class="muted">No NFT data returned from public source for this wallet or chain. Open source links to verify live.</p>');
+  });
+}
