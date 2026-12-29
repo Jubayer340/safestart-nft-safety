@@ -65,7 +65,15 @@ input,select{width:100%;padding:15px;border-radius:15px;border:1px solid #2b6a49
 .faq{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .cta{text-align:center;padding:42px}
 .footer{margin-top:48px;border-top:1px solid var(--line);padding-top:24px;color:var(--muted);line-height:1.7;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:none}.reveal:nth-child(2){transition-delay:.08s}.reveal:nth-child(3){transition-delay:.16s}.reveal:nth-child(4){transition-delay:.24s}@media(max-width:860px){.hero,.checker,.grid,.steps,.faq,.stats{grid-template-columns:1fr}.hero{padding:28px}.nav-links{display:none}}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:none}.reveal:nth-child(2){transition-delay:.08s}.reveal:nth-child(3){transition-delay:.16s}.reveal:nth-child(4){transition-delay:.24s}
+.lead,.muted,.card p,.step p,.result ul,.footer{text-align:justify;text-justify:inter-word;hyphens:auto}
+h1,h2,h3{letter-spacing:-.035em}
+.card p,.step p{font-size:16px;line-height:1.75}
+.lead{font-size:20px;line-height:1.8}
+section>.muted{max-width:860px;font-size:17px}
+.result p,.result li{line-height:1.8}
+@media(max-width:860px){.lead,.muted,.card p,.step p{text-align:left}}
+@media(max-width:860px){.hero,.checker,.grid,.steps,.faq,.stats{grid-template-columns:1fr}.hero{padding:28px}.nav-links{display:none}}
 </style>
 </head>
 <body>
