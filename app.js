@@ -23,8 +23,8 @@ if (typeof document !== 'undefined') {
     setTimeout(() => {
       const result = safetyScore({
         url: document.getElementById('url').value,
-        seed: document.getElementById('seed').value,
-        official: document.getElementById('official').value,
+        seed: document.querySelector('input[name="seed"]:checked').value,
+        official: document.querySelector('input[name="official"]:checked').value,
         amount: document.getElementById('amount').value
       });
       const notes = result.notes.length ? result.notes : ['Basic safety checks passed.', 'Start with a small amount and keep your main wallet separate.'];

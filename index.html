@@ -92,6 +92,18 @@ section>.muted{max-width:860px;font-size:17px}
 #google_translate_element{display:none}
 .goog-te-banner-frame{display:none!important}
 body{top:0!important}
+
+.language-corner{position:fixed;top:14px;right:14px;z-index:50;width:auto;max-width:190px;padding:10px 12px;border-radius:999px;background:#0b2015;color:#f4fff7;border:1px solid #35d07f;box-shadow:0 14px 36px rgba(0,0,0,.35);font-weight:800}
+.nav-inner{padding-right:220px}
+.choice-group{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 4px}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.choice span{display:inline-flex;align-items:center;gap:8px;padding:13px 18px;border-radius:999px;border:1px solid #2b6a49;background:#050f0a;color:#d9f7e4;font-weight:900;transition:.25s}
+.choice input:checked+span{background:#35d07f;color:#04120a;border-color:#35d07f;box-shadow:0 12px 28px rgba(53,208,127,.28);transform:translateY(-2px)}
+.choice span:before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor;opacity:.55}
+input,select{box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+input:focus,select:focus{outline:2px solid #35d07f;border-color:#35d07f}
+@media(max-width:860px){.language-corner{top:auto;bottom:16px;right:16px}.nav-inner{padding-right:20px}}
 @media(max-width:860px){.founder{grid-template-columns:1fr}.avatar{width:120px;height:120px}}
 @media(max-width:860px){.lead,.muted,.card p,.step p{text-align:left}}
 @media(max-width:860px){.hero,.checker,.grid,.steps,.faq,.stats{grid-template-columns:1fr}.hero{padding:28px}.nav-links{display:none}}
@@ -100,7 +112,7 @@ body{top:0!important}
 <body>
 <header class="nav"><div class="nav-inner">
 <a class="brand notranslate" href="#"><span class="logo"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11C7.4 20.4 4 16 4 11V5l8-3z" fill="white" opacity=".95"/><path d="M8.5 12.2l2.3 2.3 4.7-5" stroke="#0f7a45" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><span class="brand-name">Safe<span>Start</span></span><span class="brand-sub">NFT Safety Starter</span></span></a>
-<select id="language" aria-label="Language" style="width:auto;padding:10px 12px;border-radius:12px"><option value="en">English</option><option value="bn">বাংলা</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="ar">العربية</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="id">Indonesia</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="ru">Русский</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="vi">Tiếng Việt</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="fil">Filipino</option><option value="fa">فارسی</option><option value="ps">پښتو</option><option value="si">සිංහල</option><option value="ne">नेपाली</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="ml">മലയാളം</option><option value="kn">ಕನ್ನಡ</option><option value="mr">मराठी</option><option value="gu">ગુજરાતી</option><option value="pa">ਪੰਜਾਬੀ</option><option value="sw">Kiswahili</option><option value="ha">Hausa</option><option value="yo">Yorùbá</option><option value="am">አማርኛ</option><option value="uk">Українська</option><option value="ro">Română</option><option value="el">Ελληνικά</option><option value="cs">Čeština</option><option value="hu">Magyar</option><option value="sv">Svenska</option><option value="no">Norsk</option><option value="da">Dansk</option><option value="fi">Suomi</option><option value="he">עברית</option></select><nav class="nav-links notranslate"><a href="#features" data-i18n="features">Features</a><a href="#check" data-i18n="safetyCheck">Safety Check</a><a href="#roadmap" data-i18n="roadmap">Roadmap</a><a href="#faq" data-i18n="faq">FAQ</a><a href="#support">Support Team</a><a href="https://github.com/Jubayer340/safestart-nft-safety" target="_blank" rel="noopener">Visit Website</a><a href="#foundation">Foundation</a></nav>
+<select id="language" aria-label="Language" class="language-corner"><option value="en">🇬🇧 English</option><option value="bn">🇧🇩 বাংলা</option><option value="hi">🇮🇳 हिन्दी</option><option value="ur">🇵🇰 اردو</option><option value="ar">🇸🇦 العربية</option><option value="es">🇪🇸 Español</option><option value="fr">🇫🇷 Français</option><option value="pt">🇵🇹 Português</option><option value="id">🇮🇩 Indonesia</option><option value="tr">🇹🇷 Türkçe</option><option value="zh">🇨🇳 中文</option><option value="ja">🇯🇵 日本語</option><option value="ko">🇰🇷 한국어</option><option value="ru">🇷🇺 Русский</option><option value="de">🇩🇪 Deutsch</option><option value="it">🇮🇹 Italiano</option><option value="nl">🇳🇱 Nederlands</option><option value="pl">🇵🇱 Polski</option><option value="vi">🇻🇳 Tiếng Việt</option><option value="th">🇹🇭 ไทย</option><option value="ms">🇲🇾 Bahasa Melayu</option><option value="fil">🇵🇭 Filipino</option><option value="fa">🇮🇷 فارسی</option><option value="ps">🇦🇫 پښتو</option><option value="si">🇱🇰 සිංහල</option><option value="ne">🇳🇵 नेपाली</option><option value="ta">🇮🇳 தமிழ்</option><option value="te">🇮🇳 తెలుగు</option><option value="ml">🇮🇳 മലയാളം</option><option value="kn">🇮🇳 ಕನ್ನಡ</option><option value="mr">🇮🇳 मराठी</option><option value="gu">🇮🇳 ગુજરાતી</option><option value="pa">🇮🇳 ਪੰਜਾਬੀ</option><option value="sw">🇰🇪 Kiswahili</option><option value="ha">🇳🇬 Hausa</option><option value="yo">🇳🇬 Yorùbá</option><option value="am">🇪🇹 አማርኛ</option><option value="uk">🇺🇦 Українська</option><option value="ro">🇷🇴 Română</option><option value="el">🇬🇷 Ελληνικά</option><option value="cs">🇨🇿 Čeština</option><option value="hu">🇭🇺 Magyar</option><option value="sv">🇸🇪 Svenska</option><option value="no">🇳🇴 Norsk</option><option value="da">🇩🇰 Dansk</option><option value="fi">🇫🇮 Suomi</option><option value="he">🇮🇱 עברית</option></select><nav class="nav-links notranslate"><a href="#features" data-i18n="features">Features</a><a href="#check" data-i18n="safetyCheck">Safety Check</a><a href="#roadmap" data-i18n="roadmap">Roadmap</a><a href="#faq" data-i18n="faq">FAQ</a><a href="#support">Support Team</a><a href="https://github.com/Jubayer340/safestart-nft-safety" target="_blank" rel="noopener">Visit Website</a><a href="#foundation">Foundation</a></nav>
 </div></header>
 <main>
 <div class="reveal hero">
@@ -145,9 +157,9 @@ body{top:0!important}
 <label for="url">Mint page link</label>
 <input id="url" placeholder="https://example.com/mint">
 <label for="seed">Does the page ask for your seed phrase?</label>
-<select id="seed"><option value="no">No</option><option value="yes">Yes</option></select>
+<div class="choice-group" id="seedGroup"><label class="choice"><input type="radio" name="seed" value="no" checked><span>No</span></label><label class="choice"><input type="radio" name="seed" value="yes"><span>Yes</span></label></div>
 <label for="official">Is this link from the official project account?</label>
-<select id="official"><option value="yes">Yes, official source</option><option value="unknown">Not sure</option><option value="no">No</option></select>
+<div class="choice-group" id="officialGroup"><label class="choice"><input type="radio" name="official" value="yes" checked><span>Yes, official</span></label><label class="choice"><input type="radio" name="official" value="unknown"><span>Not sure</span></label><label class="choice"><input type="radio" name="official" value="no"><span>No</span></label></div>
 <label for="amount">How much money are you ready to risk in USD?</label>
 <input id="amount" type="number" value="20" min="0">
 <div class="actions"><button class="btn" id="checkBtn">Run Safety Check</button></div>
