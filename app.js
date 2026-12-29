@@ -218,3 +218,35 @@ if (typeof document !== 'undefined') {
     if (select) select.value = btn.dataset.chain;
   }));
 }
+
+if (typeof document !== 'undefined') {
+  const splash = document.getElementById('splash');
+  let startY = null;
+  function enterSite() { if (splash) { splash.classList.add('hide'); setTimeout(() => splash.remove(), 850); } }
+  if (splash) {
+    splash.addEventListener('touchstart', e => startY = e.touches[0].clientY, { passive: true });
+    splash.addEventListener('touchend', e => { if (startY !== null && startY - e.changedTouches[0].clientY > 50) enterSite(); });
+    splash.addEventListener('click', enterSite);
+    setTimeout(enterSite, 6000);
+  }
+  const langBtn = document.getElementById('langBtn');
+  const langPanel = document.getElementById('langPanel');
+  const langOptions = document.getElementById('langOptions');
+  const langSelect = document.getElementById('language');
+  if (langBtn && langPanel && langOptions && langSelect) {
+    [...langSelect.options].forEach(opt => {
+      const b = document.createElement('button');
+      b.className = 'lang-option';
+      b.textContent = opt.textContent;
+      b.onclick = () => {
+        langBtn.textContent = opt.textContent;
+        langPanel.classList.remove('open');
+        langSelect.value = opt.value;
+        langSelect.dispatchEvent(new Event('change'));
+      };
+      langOptions.appendChild(b);
+    });
+    langBtn.onclick = () => langPanel.classList.add('open');
+    langPanel.onclick = e => { if (e.target === langPanel) langPanel.classList.remove('open'); };
+  }
+}
