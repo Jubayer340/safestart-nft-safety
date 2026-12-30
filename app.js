@@ -254,7 +254,7 @@ if (typeof document !== 'undefined') {
 if (typeof document !== 'undefined') {
   const avatar = document.getElementById('supportAvatar');
   const panel = document.getElementById('supportPanel');
-  if (avatar && panel) {} 
+  if (avatar && panel) avatar.onclick = () => panel.classList.toggle('open');
 }
 
 if (typeof document !== 'undefined' && typeof location !== 'undefined') {
@@ -290,12 +290,12 @@ if (typeof document !== 'undefined') {
     let dragging = false, moved = false, offsetX = 0, offsetY = 0;
     dragAvatar.addEventListener('pointerdown', e => { dragging = true; moved = false; const r = dragAvatar.getBoundingClientRect(); offsetX = e.clientX - r.left; offsetY = e.clientY - r.top; dragAvatar.setPointerCapture(e.pointerId); });
     dragAvatar.addEventListener('pointermove', e => { if (!dragging) return; if (Math.abs(e.clientX) > 0) moved = moved || Math.hypot(e.movementX||0,e.movementY||0) > 2; const x = Math.max(8, Math.min(innerWidth - 66, e.clientX - offsetX)); const y = Math.max(8, Math.min(innerHeight - 66, e.clientY - offsetY)); dragAvatar.style.left = x + 'px'; dragAvatar.style.top = y + 'px'; dragAvatar.style.bottom = 'auto'; if (dragBubble) { dragBubble.style.left = (x + 64) + 'px'; dragBubble.style.top = y + 'px'; dragBubble.style.bottom = 'auto'; } if (dragPanel) { dragPanel.style.left = x + 'px'; dragPanel.style.top = (y + 68) + 'px'; dragPanel.style.bottom = 'auto'; } });
-    dragAvatar.addEventListener('pointerup', () => { dragging = false;  });
+    dragAvatar.addEventListener('pointerup', () => { dragging = false; if (!moved && dragPanel) dragPanel.classList.toggle('open'); });
   }
 }
 
 if (typeof document !== 'undefined') {
   const bh = document.getElementById('supportAvatar');
   const sp = document.getElementById('supportPanel');
-  
+  if (bh && sp) bh.addEventListener('click', () => sp.classList.toggle('open'));
 }

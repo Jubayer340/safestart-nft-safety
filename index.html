@@ -2,513 +2,941 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SafeStart | NFT Safety Starter</title>
-<meta name="description" content="SafeStart helps beginners check NFT mint safety before connecting a wallet, with global language support.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="SafeStart helps beginners check NFT links, collections and public wallets before they risk real money.">
+<title>SafeStart — Know before you connect</title>
 <style>
+:root{
+  --plum:#05070d;--plum2:#0a1428;--ink:#07101f;--ivory:#f7f9fc;--paper:#ffffff;
+  --amber:#2f6bff;--coral:#1d4ed8;--rose:#60a5fa;--violet:#1e40af;--mint:#2563eb;--sky:#93c5fd;
+  --muted:#5b6b82;--line:rgba(7,16,31,.14);--darkline:rgba(255,255,255,.16);
+  --shadow:0 28px 70px rgba(2,6,17,.38);--radius:26px;
+}
 *{box-sizing:border-box}
-:root{--bg:#050f0a;--panel:#0b2015;--panel2:#102b1d;--line:#1f4d35;--green:#35d07f;--mint:#b9f3d0;--text:#f4fff7;--muted:#b7d8c3}
-body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(circle at 80% -10%,rgba(53,208,127,.25),transparent 32%),var(--bg);color:var(--text)}
-a{color:inherit;text-decoration:none}
-.nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(16px);background:rgba(5,15,10,.86);border-bottom:1px solid var(--line)}
-.nav-inner{max-width:1160px;margin:auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px}
-.brand{display:flex;align-items:center;gap:12px}
-.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,#35d07f,#0f7a45);display:grid;place-items:center;box-shadow:0 12px 30px rgba(53,208,127,.28)}
-.logo svg{width:28px;height:28px}
-.brand-name{font-size:24px;font-weight:950;letter-spacing:-.04em;line-height:1}
-.brand-name span{background:linear-gradient(90deg,#35d07f,#d8ffe8);-webkit-background-clip:text;background-clip:text;color:transparent}
-.brand-sub{font-size:12px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-top:4px}
-.nav-links{display:flex;gap:18px;color:var(--muted);font-weight:700;font-size:14px}
-main{max-width:1160px;margin:auto;padding:30px 20px 64px}
-.hero{border:1px solid var(--line);border-radius:32px;padding:48px;background:linear-gradient(155deg,rgba(53,208,127,.16),rgba(11,32,21,.92) 48%);display:grid;grid-template-columns:1.12fr .88fr;gap:34px;align-items:center;overflow:hidden;position:relative}
-.hero:after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:rgba(53,208,127,.16);filter:blur(70px);right:-120px;top:-140px}
-.hero>*{position:relative;z-index:1}
-.badge{display:inline-flex;border:1px solid #2b6a49;background:rgba(53,208,127,.1);color:var(--mint);border-radius:999px;padding:8px 13px;font-weight:800;font-size:13px}
-h1{font-size:clamp(44px,7vw,76px);line-height:.95;letter-spacing:-.055em;margin:20px 0 18px}
-h1 .layer{display:block;background:linear-gradient(90deg,#fff,#b9f3d0 45%,#35d07f);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
-.lead{font-size:19px;line-height:1.7;color:#d2ecdc;max-width:700px}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--green);color:#04120a;font-weight:950;border-radius:15px;padding:15px 21px;border:0;cursor:pointer;font-size:16px}
-.btn.secondary{background:transparent;color:var(--text);border:1px solid #2b6a49}
-.score-card{background:rgba(5,15,10,.72);border:1px solid #2b6a49;border-radius:26px;padding:26px;box-shadow:0 28px 80px rgba(0,0,0,.35)}
-.score-top{display:flex;justify-content:space-between;color:var(--muted);font-weight:800}
-.ring{width:190px;height:190px;border-radius:50%;margin:24px auto;display:grid;place-items:center;background:conic-gradient(var(--green) 0 92%,#173d29 92% 100%);position:relative}
-.ring:before{content:"";position:absolute;inset:16px;border-radius:50%;background:#071a10}
-.ring strong{position:relative;font-size:54px;letter-spacing:-.05em}
-.ring small{position:relative;color:var(--muted);font-weight:800}
-.mini{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.mini div{background:#0b2015;border:1px solid var(--line);border-radius:16px;padding:14px;color:var(--muted);line-height:1.5}
-.mini b{color:#fff;display:block}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:20px 0}
-.stat,.card,.step{background:linear-gradient(160deg,var(--panel2),#081a11);border:1px solid var(--line);border-radius:22px;padding:22px}
-.stat b{font-size:30px;display:block;letter-spacing:-.04em}
-.stat span,.card p,.step p,.muted{color:var(--muted);line-height:1.65}
-section{margin-top:42px}
-.eyebrow{color:var(--green);font-weight:900;text-transform:uppercase;letter-spacing:.15em;font-size:12px}
-h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.04em;margin:10px 0 12px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card h3,.step h3{margin:0 0 10px;font-size:20px}
-.icon{width:44px;height:44px;border-radius:14px;background:rgba(53,208,127,.14);border:1px solid #2b6a49;display:grid;place-items:center;font-weight:950;color:var(--green);margin-bottom:16px}
-.checker{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;align-items:start}
-.panel{background:linear-gradient(160deg,var(--panel2),#081a11);border:1px solid var(--line);border-radius:26px;padding:26px}
-label{display:block;font-weight:850;margin:17px 0 8px}
-input,select{width:100%;padding:15px;border-radius:15px;border:1px solid #2b6a49;background:#050f0a;color:var(--text);font-size:16px}
-.result{min-height:300px}
-.loading{display:none;text-align:center;padding:44px 10px;color:var(--muted)}
-.spinner{width:54px;height:54px;border-radius:50%;border:5px solid #173d29;border-top-color:var(--green);margin:0 auto 18px;animation:spin .8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.result-score{font-size:68px;font-weight:950;letter-spacing:-.06em;line-height:1}
-.risk{display:inline-block;margin:12px 0;padding:8px 12px;border-radius:999px;background:rgba(53,208,127,.13);border:1px solid #2b6a49;color:var(--mint);font-weight:900}
-.result ul{color:var(--muted);line-height:1.75;padding-left:20px}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.num{width:40px;height:40px;border-radius:13px;background:var(--green);color:#04120a;display:grid;place-items:center;font-weight:950;margin-bottom:15px}
-.faq{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.cta{text-align:center;padding:42px}
-.footer{margin-top:48px;border-top:1px solid var(--line);padding-top:24px;color:var(--muted);line-height:1.7;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:none}.reveal:nth-child(2){transition-delay:.08s}.reveal:nth-child(3){transition-delay:.16s}.reveal:nth-child(4){transition-delay:.24s}
-.lead,.muted,.card p,.step p,.result ul,.footer{text-align:justify;text-justify:inter-word;hyphens:auto}
-h1,h2,h3{letter-spacing:-.035em}
-.card p,.step p{font-size:16px;line-height:1.75}
-.lead{font-size:20px;line-height:1.8}
-section>.muted{max-width:860px;font-size:17px}
-.result p,.result li{line-height:1.8}
-
-.founder{display:grid;grid-template-columns:180px 1fr;gap:26px;align-items:center}
-.avatar{width:160px;height:160px;border-radius:36px;background:linear-gradient(145deg,#35d07f,#0f7a45);display:grid;place-items:center;font-size:52px;font-weight:950;color:white;box-shadow:0 24px 60px rgba(53,208,127,.25)}
-.founder-name{font-size:clamp(34px,5vw,54px);font-weight:950;letter-spacing:-.05em;line-height:1}
-.founder-name span{background:linear-gradient(90deg,#fff,#b9f3d0,#35d07f);-webkit-background-clip:text;background-clip:text;color:transparent}
-.project-name{font-size:clamp(28px,4vw,44px);font-weight:950;letter-spacing:-.04em}
-.project-name span{color:var(--green)}
-
-.steps{position:relative}
-.step{position:relative;overflow:hidden}
-.step:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(#35d07f,#0f7a45)}
-.step:hover{transform:translateY(-6px);border-color:#35d07f;transition:.35s}
-.risk-low{background:rgba(53,208,127,.16)!important;color:#7ee2a8!important;border-color:#35d07f!important}
-.risk-medium{background:rgba(250,204,21,.16)!important;color:#fde68a!important;border-color:#facc15!important}
-.risk-high{background:rgba(248,113,113,.16)!important;color:#fecaca!important;border-color:#f87171!important}
-.score-pop{animation:pop .7s ease both}
-@keyframes pop{0%{transform:scale(.82);opacity:0}60%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
-#google_translate_element{display:none}
-.goog-te-banner-frame{display:none!important}
-body{top:0!important}
-
-.language-corner{position:fixed;top:14px;right:14px;z-index:50;width:auto;max-width:190px;padding:10px 12px;border-radius:999px;background:#0b2015;color:#f4fff7;border:1px solid #35d07f;box-shadow:0 14px 36px rgba(0,0,0,.35);font-weight:800}
-.nav-inner{padding-right:220px}
-.choice-group{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 4px}
-.choice{position:relative}
-.choice input{position:absolute;opacity:0;inset:0;cursor:pointer}
-.choice span{display:inline-flex;align-items:center;gap:8px;padding:13px 18px;border-radius:999px;border:1px solid #2b6a49;background:#050f0a;color:#d9f7e4;font-weight:900;transition:.25s}
-.choice input:checked+span{background:#35d07f;color:#04120a;border-color:#35d07f;box-shadow:0 12px 28px rgba(53,208,127,.28);transform:translateY(-2px)}
-.choice span:before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor;opacity:.55}
-input,select{box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
-input:focus,select:focus{outline:2px solid #35d07f;border-color:#35d07f}
-
-.brand-sub{font-size:10px;letter-spacing:.22em;opacity:.78;margin-top:3px}
-body{background:radial-gradient(circle at 15% 0%,rgba(53,208,127,.22),transparent 30%),radial-gradient(circle at 90% 12%,rgba(34,197,94,.16),transparent 28%),linear-gradient(180deg,#07140d,#040b07)}
-.card,.step,.panel,.stat{backdrop-filter:blur(10px);box-shadow:0 18px 50px rgba(0,0,0,.22);transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
-.card:hover,.step:hover,.stat:hover{transform:translateY(-6px);border-color:#35d07f;box-shadow:0 26px 70px rgba(53,208,127,.14)}
-.goog-te-banner-frame,.goog-te-balloon-frame,.goog-tooltip,.goog-tooltip:hover,#goog-gt-tt,.skiptranslate iframe{display:none!important;visibility:hidden!important}
-.goog-text-highlight{background:none!important;box-shadow:none!important}
-body{top:0!important;position:static!important}
-
-.splash{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 35%,rgba(53,208,127,.28),transparent 34%),#050f0a;display:grid;place-items:center;animation:splashOut .55s ease 1.55s forwards}
-.splash-inner{text-align:center;animation:splashIn .8s ease both}
-.splash-logo{width:96px;height:96px;margin:0 auto 20px;border-radius:28px;background:linear-gradient(145deg,#35d07f,#0f7a45);display:grid;place-items:center;box-shadow:0 28px 80px rgba(53,208,127,.35)}
-.splash-logo svg{width:58px;height:58px}
-.splash-name{font-size:clamp(42px,8vw,72px);font-weight:950;letter-spacing:-.055em;line-height:1}
-.splash-name span{background:linear-gradient(90deg,#fff,#b9f3d0,#35d07f);-webkit-background-clip:text;background-clip:text;color:transparent}
-.splash-sub{margin-top:12px;color:#b9f3d0;letter-spacing:.24em;text-transform:uppercase;font-size:12px;font-weight:900}
-@keyframes splashIn{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
-@keyframes splashOut{to{opacity:0;visibility:hidden}}
-@media(max-width:860px){.language-corner{top:auto;bottom:16px;right:16px}.nav-inner{padding-right:20px}}
-@media(max-width:860px){.founder{grid-template-columns:1fr}.avatar{width:120px;height:120px}}
-@media(max-width:860px){.lead,.muted,.card p,.step p{text-align:left}}
-@media(max-width:860px){.hero,.checker,.grid,.steps,.faq,.stats{grid-template-columns:1fr}.hero{padding:28px}.nav-links{display:none}}
-
-@media(max-width:640px){
- main{padding:18px 14px 88px}
- .nav-inner{padding:12px 14px}
- .brand-name{font-size:21px}
- .logo{width:42px;height:42px;border-radius:13px}
- .hero{padding:24px 18px;border-radius:24px;gap:22px}
- h1{font-size:42px}
- .lead{font-size:17px;line-height:1.65;text-align:left}
- .actions{flex-direction:column}
- .btn{width:100%}
- .stats{grid-template-columns:1fr 1fr}
- .grid,.steps,.faq,.checker,.rules{grid-template-columns:1fr}
- .panel,.card,.step,.stat{padding:18px;border-radius:18px}
- h2{font-size:30px}
- .score-card{padding:20px}
- .ring{width:160px;height:160px}
- .mini{grid-template-columns:1fr}
- .choice-group{gap:8px}
- .choice span{padding:12px 15px}
- .language-corner{max-width:168px;font-size:14px}
- .splash-logo{width:82px;height:82px}
-}
-@media(min-width:641px) and (max-width:1024px){
- .hero{grid-template-columns:1fr}
- .grid,.steps{grid-template-columns:1fr 1fr}
- .stats{grid-template-columns:1fr 1fr}
-}
-@media(min-width:1025px){
- main{max-width:1180px}
- .hero{grid-template-columns:1.12fr .88fr}
-}
-.brand-sub{white-space:nowrap;font-size:9px;letter-spacing:.18em}.nav-links{flex-wrap:nowrap;white-space:nowrap}@media(max-width:1100px){.nav-links{display:none}}
-.chain-grid{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
-.chain-logo{display:inline-flex;align-items:center;gap:9px;padding:10px 14px;border-radius:999px;border:1px solid #2b6a49;background:#07140d;color:#eafff2;font-weight:900;cursor:pointer;transition:.25s}
-.chain-logo img{width:26px;height:26px;border-radius:50%;background:#fff;object-fit:contain}
-.chain-logo:hover,.chain-logo.active{border-color:#35d07f;transform:translateY(-2px);box-shadow:0 14px 32px rgba(53,208,127,.18)}
-
-#chain{display:none}
-.checker{grid-template-columns:1fr 1fr}
-@media(max-width:900px){.checker{grid-template-columns:1fr!important}.stats{grid-template-columns:1fr 1fr}}
-.lang-wrap{position:fixed;top:14px;right:14px;z-index:60}
-.lang-btn{padding:10px 14px;border-radius:999px;background:#0b2015;color:#f4fff7;border:1px solid #35d07f;font-weight:900;box-shadow:0 14px 36px rgba(0,0,0,.35)}
-.lang-panel{position:fixed;inset:0;z-index:90;background:rgba(3,10,6,.72);backdrop-filter:blur(10px);display:none;place-items:center;padding:18px}
-.lang-panel.open{display:grid;animation:fadeIn .3s ease}
-.lang-box{width:min(560px,100%);max-height:82vh;overflow:auto;background:#07140d;border:1px solid #2b6a49;border-radius:26px;padding:20px;box-shadow:0 30px 90px rgba(0,0,0,.5);animation:popIn .35s ease}
-.lang-option{width:100%;display:flex;justify-content:space-between;align-items:center;padding:15px 16px;margin:8px 0;border-radius:16px;border:1px solid #1f4d35;background:#0b2015;color:#eafff2;font-weight:900;text-align:left}
-.lang-option:hover{border-color:#35d07f;transform:translateX(4px)}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes popIn{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
-.splash{animation:none}
-.splash.hide{transform:translateY(-100%);opacity:.2;transition:transform .8s cubic-bezier(.7,0,.2,1),opacity .8s}
-.swipe-hint{margin-top:34px;color:#b9f3d0;font-weight:900;letter-spacing:.18em;text-transform:uppercase;font-size:12px;animation:bounceUp 1.4s infinite}
-@keyframes bounceUp{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-@media(max-width:640px){.lang-wrap{top:auto;bottom:16px;right:16px}}
-
-.support-avatar{position:fixed;left:16px;bottom:16px;z-index:70;width:76px;height:86px;border:0;background:transparent;cursor:pointer;animation:robotFloat 2.4s ease-in-out infinite;filter:drop-shadow(0 18px 28px rgba(53,208,127,.35))}
-.support-avatar svg{width:100%;height:100%}
-.robot-arm{transform-origin:20px 42px;animation:robotWave 1.6s ease-in-out infinite}
-@keyframes robotFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-@keyframes robotWave{0%,100%{transform:rotate(0)}50%{transform:rotate(-18deg)}}
-.support-panel{position:fixed;left:16px;bottom:112px;z-index:71;width:min(320px,calc(100vw - 32px));background:#07140d;border:1px solid #35d07f;border-radius:24px;padding:18px;box-shadow:0 30px 80px rgba(0,0,0,.5);display:none}
-.support-panel.open{display:block;animation:popIn .35s ease}
-
-.splash{background:radial-gradient(circle at 50% 30%,rgba(53,208,127,.38),transparent 36%),radial-gradient(circle at 20% 80%,rgba(53,208,127,.18),transparent 30%),#04100a;overflow:hidden}
-.splash:before,.splash:after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;border:1px solid rgba(53,208,127,.25);animation:ringPulse 3s ease-in-out infinite}
-.splash:after{width:620px;height:620px;animation-delay:1s}
-@keyframes ringPulse{0%,100%{transform:scale(.92);opacity:.35}50%{transform:scale(1.08);opacity:.9}}
-.splash-logo{animation:logoFloat 2.2s ease-in-out infinite}
-@keyframes logoFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-14px) scale(1.05)}}
-.splash-name{animation:nameGlow 2.4s ease-in-out infinite}
-@keyframes nameGlow{0%,100%{filter:drop-shadow(0 0 0 rgba(53,208,127,0))}50%{filter:drop-shadow(0 0 26px rgba(53,208,127,.55))}}
-.swipe-hint{font-size:16px;margin-top:42px}
-.swipe-btn{margin:18px auto 0;width:74px;height:74px;border-radius:50%;border:1px solid #35d07f;background:#0b2015;color:#b9f3d0;font-size:34px;font-weight:950;cursor:pointer;animation:bounceUp 1.3s infinite;box-shadow:0 20px 50px rgba(53,208,127,.3)}
-.avatar-bubble{position:fixed;left:96px;bottom:72px;z-index:72;max-width:230px;background:#f4fff7;color:#07140d;border-radius:18px;padding:12px 14px;font-weight:850;box-shadow:0 20px 50px rgba(0,0,0,.35);animation:popIn .35s ease}
-.avatar-bubble:after{content:"";position:absolute;left:-8px;bottom:18px;border:8px solid transparent;border-right-color:#f4fff7;border-left:0}
-
 html{scroll-behavior:smooth}
-.btn{transition:transform .25s ease,box-shadow .25s ease}
-.btn:hover{transform:translateY(-3px);box-shadow:0 18px 42px rgba(53,208,127,.28)}
-.card,.step,.panel,.stat{position:relative;overflow:hidden}
-.card:before,.step:before,.stat:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent,rgba(255,255,255,.08),transparent);transform:translateX(-120%);transition:transform .8s ease;pointer-events:none}
-.card:hover:before,.step:hover:before,.stat:hover:before{transform:translateX(120%)}
-.reveal{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
-.hero{animation:heroIn 1s ease both}
-@keyframes heroIn{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
-.logo{animation:logoFloat 3s ease-in-out infinite}
+body{margin:0;font-family:Inter,ui-sans-system,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--ivory);color:var(--ink);font-size:16px;line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.notranslate{translate:no}
 
-.logo{animation:none!important}
-.swipe-hint{font-size:15px;letter-spacing:.28em;background:linear-gradient(90deg,#fff,#b9f3d0,#35d07f);-webkit-background-clip:text;background-clip:text;color:transparent;text-transform:uppercase}
-.support-avatar{width:54px;height:62px;left:12px;bottom:12px}
-.avatar-bubble{left:72px;bottom:52px;max-width:170px;font-size:12px;line-height:1.35;padding:9px 11px;border-radius:14px}
-.support-panel{left:12px;bottom:84px}
+/* ---------- Cinematic intro: user enters by choice, never auto ---------- */
+#splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;text-align:center;color:var(--ivory);
+  background:
+    radial-gradient(720px 460px at 18% 8%,rgba(47,107,255,.16),transparent 62%),
+    radial-gradient(760px 520px at 86% 18%,rgba(29,78,216,.14),transparent 62%),
+    radial-gradient(900px 640px at 50% 108%,rgba(30,64,175,.20),transparent 64%),
+    linear-gradient(160deg,#030509 0%,var(--plum) 48%,#071224 100%);
+  transition:opacity .7s ease,visibility .7s}
+#splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+#intro{padding:28px 20px;max-width:640px}
+.intro-stage{position:relative;width:min(300px,72vw);aspect-ratio:1;margin:0 auto 8px;display:grid;place-items:center}
+.intro-glow{position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle,rgba(47,107,255,.30),rgba(29,78,216,.10) 55%,transparent 72%);filter:blur(6px);animation:breathe 3.2s ease-in-out infinite}
+.orbit-ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(255,255,255,.28)}
+.orbit-ring.r2{inset:11%;border-color:rgba(47,107,255,.42);border-top-color:transparent;border-bottom-color:transparent;animation:spin 9s linear infinite}
+.orbit-ring.r3{inset:22%;border-color:rgba(96,165,250,.38);border-left-color:transparent;border-right-color:transparent;animation:spinR 7s linear infinite}
+.orbit-dot{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--amber);box-shadow:0 0 16px rgba(47,107,255,.7);top:6%;left:50%;animation:orbitDot 9s linear infinite;transform-origin:0 calc(min(300px,72vw)*.44)}
+.intro-logo{position:relative;width:118px;height:118px;display:grid;place-items:center;animation:logoIn 1.1s cubic-bezier(.2,.9,.25,1.2) both}
+.intro-logo svg{width:100%;height:100%;filter:drop-shadow(0 18px 38px rgba(0,0,0,.45))}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinR{to{transform:rotate(-360deg)}}
+@keyframes orbitDot{to{transform:rotate(360deg)}}
+@keyframes breathe{0%,100%{transform:scale(.94);opacity:.75}50%{transform:scale(1.08);opacity:1}}
+@keyframes logoIn{from{opacity:0;transform:scale(.72) translateY(16px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes riseIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.intro-eyebrow{letter-spacing:.34em;text-transform:uppercase;font-size:11px;font-weight:800;color:var(--amber);animation:riseIn .7s .1s both}
+.intro-title{font-size:clamp(52px,13vw,86px);line-height:.95;letter-spacing:-.045em;font-weight:950;margin:10px 0 8px;animation:riseIn .7s .2s both}
+.intro-title em{font-style:normal;background:linear-gradient(92deg,var(--amber),var(--coral),var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro-sub{color:rgba(247,249,252,.72);max-width:420px;margin:0 auto 26px;font-size:17px;animation:riseIn .7s .32s both}
+#swipeBtn{border:0;border-radius:999px;padding:16px 34px;min-height:56px;font-weight:900;font-size:17px;color:#ffffff;
+  background:linear-gradient(92deg,#2f6bff,#1746c8);box-shadow:0 16px 38px rgba(0,0,0,.38);animation:riseIn .7s .45s both;transition:transform .2s}
+#swipeBtn:hover{transform:translateY(-2px)}
+.intro-note{display:block;margin-top:14px;font-size:13px;color:rgba(247,249,252,.55);animation:riseIn .7s .58s both}
 
-.support-avatar{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle,#000 0 34%,#07140d 35% 48%,#35d07f 49% 54%,transparent 55%);box-shadow:0 0 0 6px rgba(53,208,127,.14),0 0 34px rgba(53,208,127,.65);cursor:grab;touch-action:none;animation:blackHoleSpin 5s linear infinite}
-.support-avatar svg{display:none}
-@keyframes blackHoleSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-.avatar-bubble{font-size:11px;max-width:150px}
+/* ---------- Header ---------- */
+header{position:sticky;top:0;z-index:60;display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:12px clamp(16px,4vw,40px);background:rgba(5,7,13,.92);backdrop-filter:blur(14px);color:var(--ivory);border-bottom:1px solid var(--darkline)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:950;font-size:21px;letter-spacing:-.02em;text-decoration:none}
+.logo svg{width:34px;height:34px}
+.logo .wordmark em{font-style:normal;background:linear-gradient(92deg,var(--amber),var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav.main{display:flex;gap:22px;font-size:14px;font-weight:700}
+nav.main a{text-decoration:none;color:rgba(247,249,252,.78)}
+nav.main a:hover{color:#fff}
+.head-actions{display:flex;gap:8px;align-items:center}
+.pill-btn{min-height:44px;border:1px solid var(--darkline);background:rgba(247,249,252,.06);color:var(--ivory);border-radius:999px;padding:9px 16px;font-weight:800}
+#menuBtn{width:44px;padding:9px 0;font-size:18px}
 
-body{background:radial-gradient(circle at 12% 0%,rgba(53,208,127,.20),transparent 28%),radial-gradient(circle at 92% 18%,rgba(16,185,129,.14),transparent 30%),linear-gradient(180deg,#04120a,#020805 55%,#04100a)}
-.panel,.card,.step{min-height:auto}
-.result{min-height:auto}
-.water-bar{width:180px;height:8px;margin:26px auto 0;border-radius:999px;background:linear-gradient(90deg,transparent,#b9f3d0,#35d07f,#b9f3d0,transparent);background-size:200% 100%;animation:waterFlow 2s linear infinite;box-shadow:0 0 24px rgba(53,208,127,.55)}
-@keyframes waterFlow{from{background-position:200% 0}to{background-position:-200% 0}}
-.support-avatar{background:radial-gradient(circle,#000 0 38%,#020805 39% 52%,transparent 53%),conic-gradient(from 0deg,transparent,#35d07f,#b9f3d0,transparent,#0f7a45,transparent);box-shadow:0 0 0 5px rgba(53,208,127,.12),0 0 42px rgba(53,208,127,.75),inset 0 0 24px #000}
-.water-bar{width:8px;height:120px;margin:18px auto 0;background:linear-gradient(180deg,transparent,#35d07f,#b9f3d0,transparent);background-size:100% 200%;animation:waterUp 1.8s linear infinite}@keyframes waterUp{from{background-position:0 200%}to{background-position:0 -200%}}
-.swipe-wrap{position:relative;width:90px;height:190px;margin:24px auto 0}
-.swipe-wrap .water-bar{position:absolute;left:50%;top:0;transform:translateX(-50%);height:190px;margin:0}
-.swipe-wrap .swipe-btn{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);margin:0;background:rgba(11,32,21,.72);backdrop-filter:blur(6px)}
-.splash{display:none!important} body{background:radial-gradient(circle at 50% 0,#123d27,#04150c 55%,#010805)} .hero{padding-top:42px}@media(max-width:700px){h1{font-size:34px!important;line-height:1.15!important}h2{font-size:26px!important;line-height:1.2!important}h3{font-size:20px!important}p,li{font-size:16px!important;line-height:1.55!important}.score,.score-number{font-size:42px!important}.card,.panel{padding:18px!important}button{font-size:16px!important}}@media(min-width:701px){h1{font-size:56px}h2{font-size:38px}}html,body{background:#04150c!important;margin:0}body{background:linear-gradient(180deg,#062417,#04150c 40%,#020b06)!important}.card,.panel,section{background:rgba(8,38,24,.92)!important;border:1px solid rgba(53,208,127,.25)!important;border-radius:22px}main,.wrap,.container{max-width:1120px;margin:auto;padding:16px}*{box-sizing:border-box}</style>
+/* side menu */
+#sideMenu{position:fixed;top:0;right:0;width:min(320px,86vw);height:100dvh;z-index:120;padding:26px;transform:translateX(105%);transition:transform .35s ease;
+  background:linear-gradient(170deg,#081426,#05070d);color:var(--ivory);box-shadow:var(--shadow)}
+#sideMenu.open{transform:none}
+#sideMenu h3{font-size:26px;margin:8px 0 18px;letter-spacing:-.02em}
+#sideMenu a{display:block;padding:13px 4px;border-bottom:1px solid var(--darkline);text-decoration:none;font-weight:750}
+#closeMenu{float:right;width:44px;height:44px;border-radius:50%;border:1px solid var(--darkline);background:transparent;color:var(--ivory);font-size:20px}
+
+/* language panel */
+#langPanel{position:fixed;inset:0;z-index:130;display:none;place-items:end center;background:rgba(3,5,9,.66);backdrop-filter:blur(6px)}
+#langPanel.open{display:grid}
+.lang-sheet{background:var(--paper);width:min(640px,100%);max-height:78dvh;overflow:auto;border-radius:28px 28px 0 0;padding:26px}
+.lang-sheet h3{margin:0 0 4px;font-size:28px;letter-spacing:-.03em}
+.lang-sheet p{margin:0 0 16px;color:var(--muted)}
+#langOptions{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.lang-option{min-height:48px;border:1px solid var(--line);background:#fff;border-radius:16px;padding:10px 12px;font-weight:750;text-align:left}
+.lang-option:hover{border-color:var(--coral)}
+
+/* ---------- Layout ---------- */
+.wrap{max-width:1180px;margin:auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(56px,9vw,110px) 0}
+.eyebrow{font-size:11px;font-weight:900;letter-spacing:.3em;text-transform:uppercase}
+h1,h2{letter-spacing:-.045em;line-height:.96;margin:12px 0 14px;font-weight:950}
+h2{font-size:clamp(40px,6.4vw,72px)}
+.lead{font-size:clamp(17px,2.2vw,21px);color:var(--muted);max-width:640px;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:999px;padding:13px 26px;font-weight:900;text-decoration:none;border:0;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:linear-gradient(92deg,#2f6bff,#1746c8);color:#ffffff;box-shadow:0 14px 34px rgba(0,0,0,.30)}
+.btn.secondary{background:transparent;border:1.5px solid currentColor}
+.btn.dark{background:var(--plum);color:var(--ivory)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+/* ---------- Hero: promise + working checker ---------- */
+.hero{color:var(--ivory);padding:clamp(48px,7vw,88px) 0 0;overflow:hidden;
+  background:
+    radial-gradient(760px 480px at 8% -6%,rgba(47,107,255,.14),transparent 60%),
+    radial-gradient(820px 560px at 96% 4%,rgba(30,64,175,.18),transparent 62%),
+    radial-gradient(700px 520px at 55% 116%,rgba(29,78,216,.12),transparent 62%),
+    linear-gradient(165deg,#04070f,var(--plum) 52%,#060d1d)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,64px);align-items:center}
+.status-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--darkline);background:rgba(247,249,252,.06);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:800}
+.status-dot{width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px rgba(37,99,235,.8)}
+.hero h1{font-size:clamp(54px,8.6vw,104px)}
+.hero h1 em{font-style:normal;background:linear-gradient(92deg,var(--amber),var(--coral),var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{color:rgba(247,249,252,.72)}
+.hero .btn.secondary{color:var(--ivory)}
+.trust-line{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:13.5px;color:rgba(247,249,252,.68);font-weight:700}
+.trust-line b{color:var(--amber)}
+
+/* checker product card */
+.checker{background:linear-gradient(180deg,#ffffff,#eaf1ff);color:var(--ink);border-radius:30px;padding:clamp(20px,3.4vw,32px);box-shadow:var(--shadow);position:relative}
+.checker:before{content:"";position:absolute;inset:-1px;border-radius:31px;padding:1px;background:linear-gradient(140deg,var(--amber),var(--rose),var(--violet));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.checker .eyebrow{color:var(--coral)}
+.checker h2{font-size:clamp(30px,4vw,42px);margin-bottom:6px}
+.checker p.small{color:var(--muted);margin:0 0 18px;font-size:15px}
+.field{margin:14px 0}
+.field label{display:block;font-weight:850;font-size:14px;margin-bottom:8px}
+.field input[type=url],.field input[type=text],.field input[type=number]{width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:16px;padding:12px 16px;font-size:16px;background:#fff;color:var(--ink)}
+.field input:focus{border-color:var(--violet);outline:none;box-shadow:0 0 0 4px rgba(30,64,175,.16)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills label{margin:0}
+.pills input{position:absolute;opacity:0}
+.pills span{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:800;cursor:pointer;transition:.18s}
+.pills input:checked+span{background:var(--plum);color:var(--ivory);border-color:var(--plum)}
+.pills input:focus-visible+span{outline:3px solid var(--amber);outline-offset:2px}
+#checkBtn,#nftCheckBtn,#walletCheckBtn{width:100%;margin-top:18px}
+#loading{display:none;text-align:center;padding:26px 0 8px;font-weight:850;color:var(--muted)}
+.spinner{width:44px;height:44px;margin:0 auto 12px;border-radius:50%;border:5px solid rgba(30,64,175,.18);border-top-color:var(--coral);animation:spin .8s linear infinite}
+.result{margin-top:20px;border-top:1px dashed var(--line);padding-top:18px}
+.result .eyebrow{color:var(--violet)}
+.result-score{font-size:64px;font-weight:950;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.result-score small{font-size:22px;color:var(--muted)}
+.risk{display:inline-block;margin:10px 0 4px;padding:7px 16px;border-radius:999px;font-weight:900;font-size:14px}
+.risk-low{background:rgba(37,99,235,.14);color:#1746c8}
+.risk-medium{background:rgba(7,16,31,.10);color:#07101f}
+.risk-high{background:#07101f;color:#ffffff}
+.result ul{margin:10px 0;padding-left:20px}
+.result li{margin:6px 0;overflow-wrap:anywhere}
+.muted{color:var(--muted)}
+.score-pop{animation:logoIn .55s both}
+
+/* signal ticker + category rail */
+.ticker{margin-top:clamp(40px,6vw,64px);border-top:1px solid var(--darkline);padding:16px 0 20px;overflow:hidden}
+.ticker-track{display:flex;gap:14px;width:max-content;animation:tick 30s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+.signal{display:inline-flex;gap:9px;align-items:center;border:1px solid var(--darkline);background:rgba(247,249,252,.05);border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:750;white-space:nowrap}
+.signal i{width:8px;height:8px;border-radius:50%;background:var(--amber)}
+.signal:nth-child(3n) i{background:var(--rose)}.signal:nth-child(3n+1) i{background:var(--mint)}
+.rail{display:flex;gap:10px;overflow-x:auto;padding:18px 2px 6px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail a{flex:0 0 auto;text-decoration:none;font-weight:850;font-size:14px;padding:11px 18px;min-height:44px;display:inline-flex;align-items:center;border-radius:999px;border:1.5px solid var(--line);background:#fff}
+.rail a.hot{background:var(--plum);color:var(--ivory);border-color:var(--plum)}
+
+/* proof numbers */
+.proof{background:var(--paper)}
+.proof-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.proof-card{border-radius:24px;padding:26px 22px;border:1px solid var(--line);background:#fff}
+.proof-card:nth-child(1){border-top:3px solid var(--amber)}
+.proof-card:nth-child(2){border-top:3px solid var(--coral)}
+.proof-card:nth-child(3){border-top:3px solid var(--violet)}
+.proof-card:nth-child(4){border-top:3px solid var(--mint)}
+.proof-num{font-size:clamp(44px,5.4vw,64px);font-weight:950;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.proof-card p{margin:8px 0 0;color:var(--muted);font-size:14.5px}
+
+/* comparison */
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:42px}
+.compare{border-radius:28px;padding:clamp(24px,4vw,38px)}
+.compare.risky{background:#050b18;color:#dbeafe}
+.compare.safe{background:linear-gradient(155deg,#081426,#0a1a38);color:var(--ivory)}
+.compare h3{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.03em;margin:0 0 16px;line-height:1.05}
+.compare ul{list-style:none;margin:0;padding:0}
+.compare li{padding:11px 0;border-top:1px solid rgba(255,255,255,.14);font-weight:700}
+.compare .tag{font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:900;opacity:.75}
+
+/* tool sections */
+.tool-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(28px,5vw,64px);align-items:start}
+.tool-card{color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:30px;padding:clamp(20px,3.4vw,32px);box-shadow:0 22px 54px rgba(5,7,13,.12)}
+.dark-sec{background:linear-gradient(165deg,#04070f,var(--plum) 55%,#060d1d);color:var(--ivory)}
+.dark-sec .lead{color:rgba(247,249,252,.70)}
+.chain-row{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 4px}
+.chain-logo{display:inline-flex;align-items:center;gap:9px;min-height:48px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px 8px 9px;font-weight:850;color:var(--ink)}
+.chain-logo .coin{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--line);overflow:hidden;flex:0 0 auto}
+.chain-logo .coin img,.chain-logo .coin svg{width:24px;height:24px;display:block;object-fit:contain}
+.chain-logo.active{border-color:#1746c8;background:#eaf1ff;box-shadow:0 0 0 3px rgba(47,107,255,.28)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.stat{background:var(--ivory);border:1px solid var(--line);border-radius:18px;padding:14px;text-align:center}
+.stat strong{display:block;font-size:28px;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.stat span{font-size:12px;color:var(--muted);font-weight:750}
+
+/* NFT benefit + direct sell preview */
+.benefit-sec{background:
+  radial-gradient(760px 460px at 8% 0%,rgba(47,107,255,.16),transparent 60%),
+  radial-gradient(820px 520px at 96% 12%,rgba(30,64,175,.20),transparent 62%),
+  linear-gradient(165deg,#030509,#050b18 55%,#071224);color:var(--ivory)}
+.benefit-sec .lead{color:rgba(247,249,252,.72)}
+.benefit-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:38px}
+.benefit-card{min-height:168px;border:1px solid var(--darkline);border-radius:24px;padding:22px 18px;background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.035))}
+.benefit-card .benefit-label{font-size:11px;font-weight:950;letter-spacing:.22em;text-transform:uppercase;color:var(--sky)}
+.benefit-value{margin-top:18px;font-size:clamp(25px,3vw,36px);font-weight:950;letter-spacing:-.04em;line-height:1.02;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.benefit-card p{margin:10px 0 0;color:rgba(247,249,252,.66);font-size:14px;line-height:1.5}
+.sell-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,64px);align-items:start;margin-top:clamp(52px,8vw,84px)}
+.sell-copy h3{font-size:clamp(40px,6vw,68px);line-height:.96;letter-spacing:-.045em;margin:12px 0 14px}
+.sell-copy p{color:rgba(247,249,252,.72);font-size:18px;max-width:520px}
+.sell-steps{list-style:none;padding:0;margin:28px 0 0;border-top:1px solid var(--darkline)}
+.sell-steps li{display:flex;gap:14px;padding:15px 2px;border-bottom:1px solid var(--darkline);color:rgba(247,249,252,.78);font-weight:700}
+.sell-steps b{color:var(--sky);font-variant-numeric:tabular-nums}
+.sell-panel{background:linear-gradient(180deg,#ffffff,#eaf1ff);color:var(--ink);border-radius:30px;padding:clamp(20px,3.4vw,32px);box-shadow:var(--shadow)}
+.sell-panel .eyebrow{color:var(--coral)}
+.sell-panel h3{font-size:clamp(30px,4vw,42px);letter-spacing:-.04em;line-height:1;margin:10px 0 8px}
+.sell-panel .small{color:var(--muted);margin:0 0 20px}
+.market-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.market-choice{position:relative}
+.market-choice input{position:absolute;opacity:0;inset:0}
+.market-card{min-height:118px;height:100%;display:flex;flex-direction:column;justify-content:center;gap:10px;border:1.5px solid var(--line);border-radius:20px;background:#fff;padding:16px;cursor:pointer;transition:.18s}
+.market-logo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;overflow:hidden;flex:0 0 auto}
+.market-logo svg{width:100%;height:100%;display:block}
+.market-card strong{font-size:17px;letter-spacing:-.02em}
+.market-card span{color:var(--muted);font-size:12.5px;font-weight:750;line-height:1.35}
+.market-choice input:checked+.market-card{border-color:#1746c8;background:#eaf1ff;box-shadow:0 0 0 3px rgba(47,107,255,.24)}
+.market-choice input:focus-visible+.market-card{outline:3px solid var(--amber);outline-offset:2px}
+.sell-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sell-fields .field{margin-bottom:0}
+.field select{width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;background:#fff;color:var(--ink)}
+#sellBtn{width:100%;margin-top:20px}
+.sell-warning{margin-top:16px;border:1px solid rgba(23,70,200,.28);background:rgba(47,107,255,.09);border-radius:18px;padding:15px 16px;color:#0a1a38;font-size:14px;font-weight:750}
+.sell-result{margin-top:18px;border-top:1px dashed var(--line);padding-top:18px}
+.sell-result h4{font-size:24px;letter-spacing:-.03em;margin:6px 0}
+.sell-result ul{margin:10px 0;padding-left:20px}
+.sell-result li{margin:6px 0;overflow-wrap:anywhere}
+.sell-result .actions{margin-top:16px}
+@media(max-width:900px){.benefit-grid{grid-template-columns:repeat(2,1fr)}.sell-layout{grid-template-columns:1fr}.benefit-card:last-child{grid-column:span 2}}
+@media(max-width:560px){.benefit-grid{grid-template-columns:1fr 1fr}.benefit-card{min-height:150px;padding:18px 15px}.market-grid{grid-template-columns:1fr}.market-card{min-height:82px;flex-direction:row;align-items:center;justify-content:flex-start}.market-card .market-text{display:grid;gap:2px}.sell-fields{grid-template-columns:1fr}.sell-result .actions .btn{flex:1 1 100%}}
+
+/* roadmap + faq */
+.road-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:42px}
+.road{border-radius:24px;padding:26px 22px;background:#fff;border:1px solid var(--line)}
+.road .step{font-size:13px;font-weight:950;letter-spacing:.22em}
+.road:nth-child(1) .step{color:var(--coral)}.road:nth-child(2) .step{color:var(--violet)}
+.road:nth-child(3) .step{color:#1746c8}.road:nth-child(4) .step{color:#07101f}
+.road h3{font-size:24px;letter-spacing:-.025em;margin:10px 0 8px;line-height:1.1}
+.road p{margin:0;color:var(--muted);font-size:15px}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;font-weight:900;font-size:19px;padding:16px 2px;letter-spacing:-.015em}
+details p{color:var(--muted);margin:0 0 18px;max-width:760px}
+.closing{text-align:center;color:var(--ivory);background:
+  radial-gradient(700px 420px at 15% 0%,rgba(47,107,255,.15),transparent 60%),
+  radial-gradient(760px 460px at 88% 10%,rgba(30,64,175,.18),transparent 62%),
+  linear-gradient(160deg,#04070f,#060d1d)}
+.closing .lead{margin:auto;color:rgba(247,249,252,.72)}
+.closing .actions{justify-content:center}
+footer{background:#030509;color:rgba(247,249,252,.68);padding:44px 0 110px;font-size:14px}
+.foot-grid{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between}
+footer a{color:rgba(247,249,252,.82);text-decoration:none;font-weight:700}
+
+/* support black hole */
+#supportAvatar{position:fixed;left:16px;bottom:16px;z-index:110;width:58px;height:58px;border-radius:50%;border:2px solid rgba(47,107,255,.65);cursor:grab;touch-action:none;
+  background:radial-gradient(circle at 50% 50%,#000 34%,#0a1428 52%,rgba(29,78,216,.65) 68%,rgba(47,107,255,.75) 78%,transparent 82%);
+  box-shadow:0 0 0 6px rgba(47,107,255,.10),0 16px 36px rgba(0,0,0,.42)}
+#avatarBubble{position:fixed;left:16px;bottom:84px;z-index:109;max-width:210px;background:#fff;color:var(--ink);border-radius:16px 16px 16px 4px;
+  padding:10px 14px;font-size:13.5px;font-weight:800;box-shadow:0 16px 38px rgba(2,6,17,.28);animation:bubbleIn .5s 5s both}
+@keyframes bubbleIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#supportPanel{position:fixed;left:16px;bottom:140px;z-index:111;width:min(320px,calc(100vw - 32px));background:var(--paper);border:1px solid var(--line);
+  border-radius:24px;padding:22px;box-shadow:var(--shadow);display:none}
+#supportPanel.open{display:block}
+#supportPanel h3{margin:0 0 6px;font-size:22px;letter-spacing:-.02em}
+#supportPanel p{margin:0 0 12px;color:var(--muted);font-size:15px}
+#supportBtn{width:100%}
+
+.tool-note{margin:14px 0 0;font-size:13px;color:var(--muted);font-weight:700;text-align:center}
+.clear-btn{display:block;margin:10px auto 0;min-height:44px;border:0;background:transparent;color:var(--muted);font-weight:800;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.trust-list{margin-top:30px;border-top:1px solid var(--darkline)}
+.trust-item{display:grid;grid-template-columns:118px 1fr;gap:16px;padding:16px 2px;border-bottom:1px solid var(--darkline)}
+.trust-item b{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.trust-item span{color:rgba(247,249,252,.78);font-size:15px}
+.trust-item span strong{color:var(--ivory)}
+@media(max-width:560px){.trust-item{grid-template-columns:1fr;gap:4px;padding:14px 2px}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+
+@media(max-width:900px){
+  nav.main{display:none}
+  .hero-grid,.tool-grid,.compare-grid{grid-template-columns:1fr}
+  .proof-grid,.road-grid{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  #lang{display:none}
+  .pill-btn{padding:9px 13px}
+  .hero{padding-top:34px}
+  .hero h1{font-size:56px}
+  h2{font-size:42px}
+  .actions .btn{flex:1 1 100%}
+  .proof-grid,.road-grid{grid-template-columns:1fr}
+  .result-score{font-size:54px}
+  #avatarBubble{max-width:170px;font-size:12.5px}
+  .intro-logo{width:104px;height:104px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+  .ticker-track{animation:none;flex-wrap:wrap;width:auto}
+}
+</style>
 </head>
-<body><div id="intro" onclick="this.remove()" style="position:fixed;inset:0;z-index:9999;overflow:hidden;background:radial-gradient(circle at 50% 40%,#0f5132,#020b06 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center"><div class="orbit"><span></span><span></span><span></span><div class="core">S</div></div><h1 class="reveal">SafeStart</h1><p class="reveal2">NFT Safety Starter</p><p style="opacity:.75">Tap anywhere to enter</p></div><style>.orbit{position:relative;width:190px;height:190px;border:1px solid #35d07f66;border-radius:50%;animation:spin 7s linear infinite}.orbit:before,.orbit:after{content:"";position:absolute;inset:24px;border:1px dashed #7ee2ae88;border-radius:50%}.orbit:after{inset:52px}.orbit span{position:absolute;width:14px;height:14px;background:#35d07f;border-radius:50%;box-shadow:0 0 24px #35d07f}.orbit span:nth-child(1){top:-7px;left:88px}.orbit span:nth-child(2){bottom:18px;left:8px}.orbit span:nth-child(3){bottom:18px;right:8px}.core{position:absolute;inset:62px;background:linear-gradient(135deg,#35d07f,#0b6b3a);border-radius:24px;display:grid;place-items:center;font-size:42px;font-weight:900;animation:counter 7s linear infinite}.reveal{font-size:54px;letter-spacing:2px;animation:rise 1s ease both}.reveal2{animation:rise 1s .3s ease both}@keyframes spin{to{transform:rotate(360deg)}}@keyframes counter{to{transform:rotate(-360deg)}}@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}</style><script>setTimeout(()=>{let i=document.getElementById('intro');if(i)i.remove()},3600)</script>
-<div class="splash notranslate" id="splash"><div class="splash-inner"><div class="splash-logo"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11C7.4 20.4 4 16 4 11V5l8-3z" fill="white"/><path d="M8.5 12.2l2.3 2.3 4.7-5" stroke="#0f7a45" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="splash-name">Safe<span>Start</span></div><div class="splash-sub">NFT Safety Starter</div><div class="swipe-hint">Swipe up or tap arrow to enter</div><div class="swipe-wrap"><div class="water-bar"></div><button class="swipe-btn" id="swipeBtn" aria-label="Enter SafeStart">↑</button></div></div></div><header class="nav"><div class="nav-inner">
-<a class="brand notranslate" href="#"><span class="logo"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11C7.4 20.4 4 16 4 11V5l8-3z" fill="white" opacity=".95"/><path d="M8.5 12.2l2.3 2.3 4.7-5" stroke="#0f7a45" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><span class="brand-name">Safe<span>Start</span></span><span class="brand-sub">NFT Safety Starter</span></span></a>
-<select id="language" aria-label="Language" class="language-corner" style="display:none"><option value="en">🇬🇧 English</option><option value="bn">🇧🇩 বাংলা</option><option value="hi">🇮🇳 हिन्दी</option><option value="ur">🇵🇰 اردو</option><option value="ar">🇸🇦 العربية</option><option value="es">🇪🇸 Español</option><option value="fr">🇫🇷 Français</option><option value="pt">🇵🇹 Português</option><option value="id">🇮🇩 Indonesia</option><option value="tr">🇹🇷 Türkçe</option><option value="zh">🇨🇳 中文</option><option value="ja">🇯🇵 日本語</option><option value="ko">🇰🇷 한국어</option><option value="ru">🇷🇺 Русский</option><option value="de">🇩🇪 Deutsch</option><option value="it">🇮🇹 Italiano</option><option value="nl">🇳🇱 Nederlands</option><option value="pl">🇵🇱 Polski</option><option value="vi">🇻🇳 Tiếng Việt</option><option value="th">🇹🇭 ไทย</option><option value="ms">🇲🇾 Bahasa Melayu</option><option value="fil">🇵🇭 Filipino</option><option value="fa">🇮🇷 فارسی</option><option value="ps">🇦🇫 پښتو</option><option value="si">🇱🇰 සිංහල</option><option value="ne">🇳🇵 नेपाली</option><option value="ta">🇮🇳 தமிழ்</option><option value="te">🇮🇳 తెలుగు</option><option value="ml">🇮🇳 മലയാളം</option><option value="kn">🇮🇳 ಕನ್ನಡ</option><option value="mr">🇮🇳 मराठी</option><option value="gu">🇮🇳 ગુજરાતી</option><option value="pa">🇮🇳 ਪੰਜਾਬੀ</option><option value="sw">🇰🇪 Kiswahili</option><option value="ha">🇳🇬 Hausa</option><option value="yo">🇳🇬 Yorùbá</option><option value="am">🇪🇹 አማርኛ</option><option value="uk">🇺🇦 Українська</option><option value="ro">🇷🇴 Română</option><option value="el">🇬🇷 Ελληνικά</option><option value="cs">🇨🇿 Čeština</option><option value="hu">🇭🇺 Magyar</option><option value="sv">🇸🇪 Svenska</option><option value="no">🇳🇴 Norsk</option><option value="da">🇩🇰 Dansk</option><option value="fi">🇫🇮 Suomi</option><option value="he">🇮🇱 עברית</option></select><nav class="nav-links notranslate"><a href="#features" data-i18n="features">Features</a><a href="#check" data-i18n="safetyCheck">Safety Check</a><a href="#roadmap" data-i18n="roadmap">Roadmap</a><a href="#faq" data-i18n="faq">FAQ</a><a href="#support">Support Team</a><a href="https://github.com/Jubayer340/safestart-nft-safety" target="_blank" rel="noopener">Visit Website</a><a href="#foundation">Foundation</a></nav>
-</div></header><div class="lang-wrap notranslate"><button class="lang-btn" id="langBtn">🇬🇧 English</button></div><div class="lang-panel notranslate" id="langPanel"><div class="lang-box"><h3>Choose Language</h3><div id="langOptions"></div></div></div>
-<main>
-<div class="reveal hero">
-<div>
-<div class="badge"><span data-i18n="badge">Global product · 47 languages · Built in Bangladesh</span></div>
-<h1><span class="layer">Check before</span><span class="layer">you mint.</span>Learn before you risk.</h1>
-<p class="lead" data-i18n="lead">SafeStart is a beginner friendly NFT safety product that helps new users verify mint links, protect their wallet and make calmer spending decisions before real money is involved.</p>
-<div class="actions"><a class="btn" href="#check" data-i18n="start">Start Safety Check</a><a class="btn secondary" href="#features" data-i18n="explore">Explore Features</a></div>
-</div>
-<div class="score-card">
-<div class="score-top"><span>Safety Score</span><span>Live Demo</span></div>
-<div class="ring"><div style="text-align:center"><strong>92</strong><br><small>out of 100</small></div></div>
-<div class="mini"><div><b>Official link</b>Verified source</div><div><b>Wallet risk</b>Low with small start</div></div>
-</div>
+<body>
+
+<!-- Cinematic intro. It stays until the user chooses to enter. -->
+<div id="splash" role="dialog" aria-label="SafeStart welcome">
+  <div id="intro">
+    <div class="intro-stage" aria-hidden="true">
+      <div class="intro-glow"></div>
+      <div class="orbit-ring"></div>
+      <div class="orbit-ring r2"></div>
+      <div class="orbit-ring r3"></div>
+      <div class="orbit-dot"></div>
+      <div class="intro-logo">
+        <svg viewBox="0 0 120 120" role="img" aria-label="SafeStart logo">
+          <defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#2f6bff"/><stop offset=".55" stop-color="#1d4ed8"/><stop offset="1" stop-color="#1e40af"/>
+          </linearGradient></defs>
+          <path d="M60 8 102 24v34c0 28-18 45-42 54C36 103 18 86 18 58V24Z" fill="url(#lg1)"/>
+          <path d="M42 61l13 13 24-27" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+    <div class="intro-eyebrow">SafeStart</div>
+    <div class="intro-title">Safety,<br><em>before you mint.</em></div>
+    <p class="intro-sub">Check the link. Protect the wallet. Then decide with a calm mind.</p>
+    <button id="swipeBtn" type="button">Enter SafeStart</button>
+    <span class="intro-note">Tap Enter when you are ready. Nothing connects without your choice.</span>
+  </div>
 </div>
 
-<div class="reveal stats">
-<div class="stat reveal"><b>4</b><span>simple safety questions</span></div>
-<div class="stat reveal"><b>100</b><span>point safety score</span></div>
-<div class="stat reveal"><b>47</b><span>global languages</span></div>
-<div class="stat reveal"><b>0</b><span>wallet connection needed</span></div>
+<header>
+  <a class="logo notranslate" href="#top" aria-label="SafeStart home">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f6bff"/><stop offset=".55" stop-color="#1d4ed8"/><stop offset="1" stop-color="#1e40af"/></linearGradient></defs><path d="M60 8 102 24v34c0 28-18 45-42 54C36 103 18 86 18 58V24Z" fill="url(#lg2)"/><path d="M42 61l13 13 24-27" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="wordmark">Safe<em>Start</em></span>
+  </a>
+  <nav class="main" aria-label="Main">
+    <a href="#check" data-i18n="safetyCheck">Safety Check</a>
+    <a href="#nft">NFT Details</a>
+    <a href="#benefit">Sell Preview</a>
+    <a href="#wallet">Wallet Check</a>
+    <a href="#roadmap" data-i18n="roadmap">Roadmap</a>
+    <a href="#faq" data-i18n="faq">FAQ</a>
+  </nav>
+  <div class="head-actions">
+    <button class="pill-btn" id="langBtn" type="button">English</button>
+    <button class="pill-btn" id="lang" type="button" aria-label="Choose language">Language</button>
+    <button class="pill-btn" id="menuBtn" type="button" aria-label="Open menu">⋮</button>
+  </div>
+</header>
+
+<aside id="sideMenu" aria-label="SafeStart menu">
+  <button id="closeMenu" type="button" aria-label="Close menu">×</button>
+  <h3>SafeStart Menu</h3>
+  <a href="#check">Safety Check</a>
+  <a href="#nft">NFT Full Details</a>
+  <a href="#benefit">NFT Benefit & Sell</a>
+  <a href="#wallet">Wallet NFT Check</a>
+  <a href="#roadmap">Roadmap</a>
+  <a href="#faq">FAQ</a>
+  <a href="#foundation">Foundation</a>
+  <a href="https://github.com/Jubayer340/safestart-nft-safety" target="_blank" rel="noopener">GitHub</a>
+  <a href="https://t.me/Jubayer01Web3" target="_blank" rel="noopener">Community</a>
+</aside>
+
+<div id="langPanel" role="dialog" aria-label="Choose your language">
+  <div class="lang-sheet">
+    <h3>Your language.</h3>
+    <div id="langOptions"></div>
+  </div>
+</div>
+<label class="sr-only" for="language">Language</label>
+<select id="language" class="sr-only" aria-hidden="true" tabindex="-1">
+  <option value="en">English</option><option value="bn">বাংলা</option><option value="hi">हिन्दी</option>
+  <option value="ur">اردو</option><option value="ar">العربية</option><option value="es">Español</option>
+  <option value="fr">Français</option><option value="pt">Português</option><option value="id">Bahasa Indonesia</option>
+  <option value="tr">Türkçe</option><option value="zh">中文</option><option value="ja">日本語</option>
+  <option value="ko">한국어</option><option value="ru">Русский</option><option value="de">Deutsch</option>
+  <option value="it">Italiano</option><option value="vi">Tiếng Việt</option><option value="th">ไทย</option>
+  <option value="ms">Bahasa Melayu</option><option value="nl">Nederlands</option><option value="pl">Polski</option>
+  <option value="uk">Українська</option><option value="fa">فارسی</option><option value="ta">தமிழ்</option>
+  <option value="te">తెలుగు</option><option value="mr">मराठी</option><option value="gu">ગુજરાતી</option>
+  <option value="pa">ਪੰਜਾਬੀ</option><option value="kn">ಕನ್ನಡ</option><option value="ml">മലയാളം</option>
+  <option value="si">සිංහල</option><option value="ne">नेपाली</option><option value="my">မြန်မာ</option>
+  <option value="km">ខ្មែរ</option><option value="lo">ລາວ</option><option value="fil">Filipino</option>
+  <option value="sw">Kiswahili</option><option value="ha">Hausa</option><option value="yo">Yorùbá</option>
+  <option value="am">አማርኛ</option><option value="el">Ελληνικά</option><option value="cs">Čeština</option>
+  <option value="ro">Română</option><option value="hu">Magyar</option><option value="sv">Svenska</option>
+  <option value="da">Dansk</option><option value="fi">Suomi</option>
+</select>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="status-pill"><span class="status-dot"></span><span data-i18n="badge">English first · 47 languages</span></span>
+          <h1>Know before<br><em>you connect.</em></h1>
+          <p class="lead" data-i18n="lead">Verify links, NFTs and public wallets. Calmly.</p>
+          <div class="actions">
+            <a class="btn primary" href="#check" data-i18n="start">Check a link</a>
+            <a class="btn secondary" href="#nft" data-i18n="explore">NFT details</a>
+          </div>
+          <div class="trust-line"><span>No seed phrase. No private key. No connection.</span></div>
+        </div>
+
+        <div class="checker" id="check">
+          <div class="eyebrow">Safety check</div>
+          <h2>Is this link safe?</h2>
+          <p class="small">Four questions. One score.</p>
+          <div class="field">
+            <label for="url">Mint or project link</label>
+            <input id="url" type="url" placeholder="https://official-project.example/mint" autocomplete="off">
+          </div>
+          <div class="field">
+            <label>Does the page ask for a seed phrase?</label>
+            <div class="pills">
+              <label><input type="radio" name="seed" value="no" checked><span>No</span></label>
+              <label><input type="radio" name="seed" value="yes"><span>Yes</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <label>Is this link from the official source?</label>
+            <div class="pills">
+              <label><input type="radio" name="official" value="yes" checked><span>Yes</span></label>
+              <label><input type="radio" name="official" value="unknown"><span>Not sure</span></label>
+              <label><input type="radio" name="official" value="no"><span>No</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="amount">Planned amount in dollars</label>
+            <input id="amount" type="number" min="0" value="20">
+          </div>
+          <button class="btn primary" id="checkBtn" type="button">Check safety score</button>
+          <p class="tool-note">Scored on this device. Nothing sent. Nothing saved.</p>
+          <button class="clear-btn" id="clearCheck" type="button">Clear this check</button>
+          <div id="loading"><div class="spinner"></div>Checking link, source and risk signals…</div>
+          <div class="result" id="resultContent">
+            <div class="eyebrow">Safety result preview</div>
+            <div class="result-score">92 <small>/ 100</small></div>
+            <span class="risk risk-low">Low Risk</span>
+            <p class="muted">Your result appears here.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ticker" aria-label="Safety signals">
+        <div class="ticker-track" id="tickerTrack">
+          <span class="signal"><i></i>Official link first</span>
+          <span class="signal"><i></i>Seed phrase means stop</span>
+          <span class="signal"><i></i>Start small, learn fast</span>
+          <span class="signal"><i></i>Verify the contract</span>
+          <span class="signal"><i></i>Spam NFTs hide in wallets</span>
+          <span class="signal"><i></i>Calm beats FOMO</span>
+          <span class="signal"><i></i>Check before you sign</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <nav class="rail" aria-label="SafeStart tools">
+      <a class="hot" href="#check">Safety Check</a>
+      <a href="#nft">NFT Full Details</a>
+      <a href="#benefit">Benefit & Sell</a>
+      <a href="#wallet">Wallet NFT Check</a>
+      <a href="#compare">Old way vs SafeStart</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#faq">FAQ</a>
+      <a href="#foundation">Foundation</a>
+    </nav>
+  </div>
+
+  <!-- PROOF -->
+  <section class="proof">
+    <div class="wrap reveal">
+      <div class="eyebrow" style="color:var(--coral)">Proof</div>
+      <h2>Clear numbers.</h2>
+      <div class="proof-grid">
+        <div class="proof-card"><div class="proof-num">100</div><p>Safety score</p></div>
+        <div class="proof-card"><div class="proof-num">4</div><p>Simple questions</p></div>
+        <div class="proof-card"><div class="proof-num">47</div><p>Languages</p></div>
+        <div class="proof-card"><div class="proof-num">7</div><p>Chains checked</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARISON -->
+  <section id="compare" style="padding-top:0">
+    <div class="wrap reveal">
+      <div class="eyebrow" style="color:var(--violet)">The risk</div>
+      <h2>Click carefully.</h2>
+      <div class="compare-grid">
+        <div class="compare risky">
+          <span class="tag">The risky way</span>
+          <h3>Trust any link.</h3>
+          <ul>
+            <li>Random mint link</li>
+            <li>Main wallet, in a hurry</li>
+            <li>Sign first, read later</li>
+          </ul>
+        </div>
+        <div class="compare safe">
+          <span class="tag">The SafeStart way</span>
+          <h3>Check first.</h3>
+          <ul>
+            <li>Official source</li>
+            <li>Score before connecting</li>
+            <li>Start small</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NFT DETAILS -->
+  <section id="nft" style="background:var(--paper)">
+    <div class="wrap tool-grid">
+      <div class="reveal">
+        <div class="eyebrow" style="color:var(--coral)">NFT details</div>
+        <h2>Know the NFT.</h2>
+        <p class="lead">Collection. Contract. Verified status. One score.</p>
+      </div>
+      <div class="tool-card reveal">
+        <div class="field"><label for="collection">Collection name</label><input id="collection" type="text" placeholder="Example Collection"></div>
+        <div class="field"><label for="tokenId">Token ID</label><input id="tokenId" type="text" placeholder="1234"></div>
+        <div class="field"><label for="contract">Contract address</label><input id="contract" type="text" placeholder="0x…"></div>
+        <div class="field"><label for="marketplace">Marketplace link</label><input id="marketplace" type="url" placeholder="https://marketplace.example/collection"></div>
+        <div class="field"><label>Available in the market?</label>
+          <div class="pills">
+            <label><input type="radio" name="market" value="yes" checked><span>Yes</span></label>
+            <label><input type="radio" name="market" value="unknown"><span>Not sure</span></label>
+            <label><input type="radio" name="market" value="no"><span>No</span></label>
+          </div>
+        </div>
+        <div class="field"><label>Collection verified?</label>
+          <div class="pills">
+            <label><input type="radio" name="verified" value="yes" checked><span>Yes</span></label>
+            <label><input type="radio" name="verified" value="unknown"><span>Not sure</span></label>
+            <label><input type="radio" name="verified" value="no"><span>No</span></label>
+          </div>
+        </div>
+        <button class="btn primary" id="nftCheckBtn" type="button">Show NFT safety details</button>
+        <p class="tool-note">You type the details. We score them. Confirm on the official marketplace.</p>
+        <button class="clear-btn" id="clearNft" type="button">Clear these details</button>
+        <div class="result" id="nftResult">
+          <div class="eyebrow">NFT result preview</div>
+          <p class="muted">Your result appears here.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NFT BENEFIT + DIRECT SELL PREVIEW -->
+  <section id="benefit" class="benefit-sec">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="eyebrow" style="color:var(--sky)">Your benefit</div>
+        <h2>See it.<br>Then sell safely.</h2>
+        <p class="lead">Floor, listing, chain and safety in one clear view before you choose a marketplace.</p>
+      </div>
+
+      <div class="benefit-grid reveal" aria-label="NFT benefit summary">
+        <div class="benefit-card">
+          <div class="benefit-label">Floor price</div>
+          <div class="benefit-value" id="benefitFloor">Check live</div>
+          <p>Compare the lowest listed price before setting yours.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-label">Listed?</div>
+          <div class="benefit-value" id="benefitListed">Not sure</div>
+          <p>Know if the NFT is already available in the market.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-label">Chain</div>
+          <div class="benefit-value" id="benefitChain">Ethereum</div>
+          <p>Sell only on the chain where the NFT actually lives.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-label">Safety</div>
+          <div class="benefit-value" id="benefitSafety">Run check</div>
+          <p>Collection, contract and verified status in one score.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-label">Can I sell?</div>
+          <div class="benefit-value" id="benefitSell">Add NFT + price</div>
+          <p>Prepare the listing here. Sign only on the official marketplace.</p>
+        </div>
+      </div>
+
+      <div class="sell-layout">
+        <div class="sell-copy reveal">
+          <div class="eyebrow" style="color:var(--sky)">Direct sell preview</div>
+          <h3>Your NFT.<br>Your marketplace.</h3>
+          <p>Choose OpenSea, Blur or Magic Eden, set your price, and continue to the official marketplace to finish.</p>
+          <ol class="sell-steps">
+            <li><b>01</b><span>Add the NFT details above.</span></li>
+            <li><b>02</b><span>Choose a marketplace and price.</span></li>
+            <li><b>03</b><span>Connect and sign on the official site.</span></li>
+          </ol>
+        </div>
+
+        <div class="sell-panel reveal" id="sellPanel">
+          <div class="eyebrow">Direct sell preview</div>
+          <h3>Prepare your listing.</h3>
+          <p class="small">Wallet signature required on the official marketplace. Nothing is sold or listed here.</p>
+
+          <div class="field">
+            <label>Choose marketplace</label>
+            <div class="market-grid">
+              <label class="market-choice">
+                <input type="radio" name="sellMarketplace" value="opensea" checked>
+                <span class="market-card">
+                  <span class="market-logo" aria-hidden="true"><svg viewBox="0 0 64 64" role="img" aria-label="OpenSea logo"><circle cx="32" cy="32" r="30" fill="#2081E2"/><path d="M32 12 46 39H18Z" fill="#fff"/><path d="M32 17v22" stroke="#2081E2" stroke-width="3"/><path d="M15 43c6 5 11 2 17 2s11 3 17-2l-4 8H19Z" fill="#fff"/></svg></span>
+                  <span class="market-text"><strong>OpenSea</strong><span>Multi-chain marketplace</span></span>
+                </span>
+              </label>
+              <label class="market-choice">
+                <input type="radio" name="sellMarketplace" value="blur">
+                <span class="market-card">
+                  <span class="market-logo" aria-hidden="true"><svg viewBox="0 0 64 64" role="img" aria-label="Blur logo"><rect width="64" height="64" rx="15" fill="#111"/><path d="M18 14h17c8 0 13 4.7 13 11 0 4.8-2.8 8.5-7.2 10.2C47 37.2 51 41.6 51 47c0 7-5.8 12-14 12H18Z" fill="#FF8700"/><path d="M27 23v9h7.5c3.2 0 5.2-1.9 5.2-4.6S37.7 23 34.5 23Z M27 40v10h9c3.7 0 6-2 6-5s-2.3-5-6-5Z" fill="#111"/></svg></span>
+                  <span class="market-text"><strong>Blur</strong><span>Pro NFT marketplace</span></span>
+                </span>
+              </label>
+              <label class="market-choice">
+                <input type="radio" name="sellMarketplace" value="magiceden">
+                <span class="market-card">
+                  <span class="market-logo" aria-hidden="true"><svg viewBox="0 0 64 64" role="img" aria-label="Magic Eden logo"><rect width="64" height="64" rx="15" fill="#12051f"/><path d="M12 50V15l13 17L38 15v35H27V32l-2 3-2-3v18Z" fill="#E42575"/><path d="M38 15l7 9 7-9v35H38Z" fill="#8B5CF6" opacity=".92"/></svg></span>
+                  <span class="market-text"><strong>Magic Eden</strong><span>Multi-chain marketplace</span></span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="sell-fields">
+            <div class="field">
+              <label for="sellFloor">Floor price you saw <span class="muted">(optional)</span></label>
+              <input id="sellFloor" type="number" min="0" step="any" inputmode="decimal" placeholder="Example 0.85">
+            </div>
+            <div class="field">
+              <label for="sellPrice">Your sell price</label>
+              <input id="sellPrice" type="number" min="0" step="any" inputmode="decimal" placeholder="Example 1.00">
+            </div>
+            <div class="field">
+              <label for="sellCurrency">Currency</label>
+              <select id="sellCurrency">
+                <option value="ETH">ETH</option>
+                <option value="SOL">SOL</option>
+                <option value="BNB">BNB</option>
+                <option value="MATIC">MATIC</option>
+                <option value="BTC">BTC</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sellDuration">Listing duration</label>
+              <select id="sellDuration">
+                <option value="7 days">7 days</option>
+                <option value="30 days" selected>30 days</option>
+                <option value="90 days">90 days</option>
+                <option value="6 months">6 months</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="btn primary" id="sellBtn" type="button">Sell on OpenSea</button>
+          <div class="sell-warning">SafeStart prepares the preview only. The official marketplace will ask you to connect your wallet and sign the listing. Never enter a seed phrase or private key.</div>
+          <div class="sell-result" id="sellResult" aria-live="polite">
+            <div class="eyebrow">Listing preview</div>
+            <p class="muted">Add your NFT details and price, then choose Sell.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WALLET CHECK -->
+  <section id="wallet" class="dark-sec">
+    <div class="wrap tool-grid">
+      <div class="reveal">
+        <div class="eyebrow" style="color:var(--amber)">Trust first</div>
+        <h2>Read-only.<br>Always.</h2>
+        <p class="lead">See real NFTs and spam before you click anything in your wallet.</p>
+        <div class="trust-list">
+          <div class="trust-item"><b>Why check</b><span>Spot possible spam first. <strong>Never click unknown NFTs.</strong></span></div>
+          <div class="trust-item"><b>Read-only</b><span>Public address only. <strong>No connect. No sign. No approve.</strong></span></div>
+          <div class="trust-item"><b>Never enter</b><span><strong>Seed phrase, private key, password or OTP.</strong> SafeStart never asks.</span></div>
+          <div class="trust-item"><b>What we see</b><span>Public NFTs on Ethereum, Polygon, Base and BNB, read from <strong>Blockscout</strong>. Keys and control of funds are never seen.</span></div>
+          <div class="trust-item"><b>Sources</b><span>After the check, verify on <strong>OpenSea, Blur, Magic Eden</strong> or the explorer.</span></div>
+          <div class="trust-item"><b>Privacy</b><span>Your public address goes to Blockscout for public data. <strong>SafeStart saves nothing.</strong> Clear it anytime.</span></div>
+        </div>
+      </div>
+      <div class="tool-card reveal">
+        <div class="field">
+          <label>Choose chain</label>
+          <div class="chain-row">
+            <button type="button" class="chain-logo active" data-chain="ethereum"><span class="coin"><svg viewBox="0 0 32 32" role="img" aria-label="Ethereum logo"><polygon points="16,2 25,16.5 16,21 7,16.5" fill="#627EEA"/><polygon points="16,23.5 25,18.5 16,30 7,18.5" fill="#3C4C7C"/><polygon points="16,2 16,21 7,16.5" fill="#8A9CFF" opacity=".65"/></svg></span>Ethereum</button>
+            <button type="button" class="chain-logo" data-chain="bnb"><span class="coin"><svg viewBox="0 0 32 32" role="img" aria-label="BNB Chain logo"><g fill="#F0B90B"><rect x="12.5" y="12.5" width="7" height="7" transform="rotate(45 16 16)"/><rect x="13.8" y="2.8" width="4.4" height="4.4" transform="rotate(45 16 5)"/><rect x="13.8" y="24.8" width="4.4" height="4.4" transform="rotate(45 16 27)"/><rect x="2.8" y="13.8" width="4.4" height="4.4" transform="rotate(45 5 16)"/><rect x="24.8" y="13.8" width="4.4" height="4.4" transform="rotate(45 27 16)"/><path d="M9.5 7.5 13 11 9.5 14.5 6 11Z"/><path d="M22.5 7.5 26 11l-3.5 3.5L19 11Z"/><path d="M9.5 17.5 13 21l-3.5 3.5L6 21Z"/><path d="M22.5 17.5 26 21l-3.5 3.5L19 21Z"/></g></svg></span>BNB</button>
+            <button type="button" class="chain-logo" data-chain="polygon"><span class="coin"><svg viewBox="0 0 32 32" role="img" aria-label="Polygon logo"><path d="M16 3 27 9.5v13L16 29 5 22.5v-13Z" fill="none" stroke="#8247E5" stroke-width="3.4" stroke-linejoin="round"/><path d="M16 10.2 21.5 13.4v6.4L16 23l-5.5-3.2v-6.4Z" fill="#8247E5"/></svg></span>Polygon</button>
+            <button type="button" class="chain-logo" data-chain="base"><span class="coin"><svg viewBox="0 0 32 32" role="img" aria-label="Base logo"><circle cx="16" cy="16" r="15" fill="#0052FF"/><rect x="7" y="13.2" width="18" height="5.6" rx="2.8" fill="#fff"/></svg></span>Base</button>
+            <button type="button" class="chain-logo" data-chain="solana"><span class="coin"><svg viewBox="0 0 32 32" role="img" aria-label="Solana logo"><defs><linearGradient id="solG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9945FF"/><stop offset="1" stop-color="#14F195"/></linearGradient></defs><g fill="url(#solG)"><path d="M8 6h17l-3.4 4H4.6Z"/><path d="M4.6 14h17L25 18H8Z" transform="translate(0,0)"/><path d="M8 22h17l-3.4 4H4.6Z"/></g></svg></span>Solana</button>
+            <button type="button" class="chain-logo" data-chain="cardano"><span class="coin"><svg viewBox="0 0 32 32" role="img" aria-label="Cardano logo"><g fill="#0033AD"><circle cx="16.0" cy="16.0" r="2.2"/><circle cx="21.2" cy="16.0" r="1.7"/><circle cx="18.6" cy="20.5" r="1.7"/><circle cx="13.4" cy="20.5" r="1.7"/><circle cx="10.8" cy="16.0" r="1.7"/><circle cx="13.4" cy="11.5" r="1.7"/><circle cx="18.6" cy="11.5" r="1.7"/><circle cx="25.3" cy="18.5" r="1.35"/><circle cx="22.8" cy="22.8" r="1.35"/><circle cx="18.5" cy="25.3" r="1.35"/><circle cx="13.5" cy="25.3" r="1.35"/><circle cx="9.2" cy="22.8" r="1.35"/><circle cx="6.7" cy="18.5" r="1.35"/><circle cx="6.7" cy="13.5" r="1.35"/><circle cx="9.2" cy="9.2" r="1.35"/><circle cx="13.5" cy="6.7" r="1.35"/><circle cx="18.5" cy="6.7" r="1.35"/><circle cx="22.8" cy="9.2" r="1.35"/><circle cx="25.3" cy="13.5" r="1.35"/><circle cx="29.2" cy="16.0" r="1.0"/><circle cx="28.1" cy="21.4" r="1.0"/><circle cx="24.8" cy="25.8" r="1.0"/><circle cx="20.1" cy="28.6" r="1.0"/><circle cx="14.6" cy="29.1" r="1.0"/><circle cx="9.4" cy="27.4" r="1.0"/><circle cx="5.3" cy="23.8" r="1.0"/><circle cx="3.1" cy="18.7" r="1.0"/><circle cx="3.1" cy="13.3" r="1.0"/><circle cx="5.3" cy="8.2" r="1.0"/><circle cx="9.4" cy="4.6" r="1.0"/><circle cx="14.6" cy="2.9" r="1.0"/><circle cx="20.1" cy="3.4" r="1.0"/><circle cx="24.8" cy="6.2" r="1.0"/><circle cx="28.1" cy="10.6" r="1.0"/></g></svg></span>Cardano ADA</button>
+            <button type="button" class="chain-logo" data-chain="ton"><span class="coin"><svg viewBox="0 0 32 32" role="img" aria-label="TON logo"><circle cx="16" cy="16" r="14" fill="#0098EA"/><path d="M23.5 8.5 9 14.2c-.9.4-.8 1.7.2 2l3.7 1.1 1.4 4.4c.3.9 1.5 1.1 2.1.3l2-2.5 3.4 2.5c.8.6 2 .1 2.1-.9l1-11.3c.1-1-.7-1.7-1.4-1.3Z" fill="#fff"/><path d="M13 17.3 21.8 11l-6.9 7.2-.5 3.4Z" fill="#CDEFFF"/></svg></span>Telegram TON</button>
+          </div>
+          <label class="sr-only" for="chain">Chain</label>
+          <select id="chain" class="sr-only" aria-hidden="true" tabindex="-1">
+            <option value="ethereum">Ethereum</option><option value="bnb">BNB</option><option value="polygon">Polygon</option>
+            <option value="base">Base</option><option value="solana">Solana</option><option value="cardano">Cardano</option><option value="ton">TON</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="walletAddress">Public wallet address</label>
+          <input id="walletAddress" type="text" placeholder="0x… public address only" autocomplete="off">
+        </div>
+        <button class="btn primary" id="walletCheckBtn" type="button">Check wallet NFTs</button>
+        <p class="tool-note">Public address only. Nothing to sign or approve.</p>
+        <button class="clear-btn" id="clearWallet" type="button">Clear address and result</button>
+        <div class="result" id="walletResult">
+          <div class="eyebrow">Wallet result preview</div>
+          <p class="muted">Your result appears here.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section id="roadmap">
+    <div class="wrap reveal">
+      <div class="eyebrow" style="color:var(--violet)">Roadmap</div>
+      <h2 data-i18n="roadmapTitle">Built step by step.</h2>
+      <div class="road-grid">
+        <div class="road"><span class="step">STEP 01</span><h3>Safety guide</h3><p>Plain-language lessons.</p></div>
+        <div class="road"><span class="step">STEP 02</span><h3>Safety dashboard</h3><p>Scores and alerts.</p></div>
+        <div class="road"><span class="step">STEP 03</span><h3>Prediction safety</h3><p>Risk, explained first.</p></div>
+        <div class="road"><span class="step">STEP 04</span><h3>Wallet companion</h3><p>Warnings before you sign.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ + FOUNDATION -->
+  <section id="faq" style="background:var(--paper);padding-top:0">
+    <div class="wrap reveal" style="padding-top:clamp(56px,9vw,110px)">
+      <div class="eyebrow" style="color:var(--coral)">Questions</div>
+      <h2 data-i18n="faqTitle">Questions.</h2>
+      <details><summary>Does SafeStart connect to my wallet?</summary><p>No. Links and public addresses only. Nothing signs or moves.</p></details>
+      <details><summary>What if a page asks for my seed phrase?</summary><p>Stop. No real project needs it. Close the page.</p></details>
+      <details><summary>Is a high score a guarantee?</summary><p>No. It shows the checks. You decide, starting small.</p></details>
+      <details><summary>Which languages are supported?</summary><p>English first. 47 languages above.</p></details>
+      <div id="foundation" style="margin-top:56px">
+        <div class="eyebrow" style="color:var(--violet)">Foundation</div>
+        <h2 style="font-size:clamp(34px,5vw,54px)">Safety before<br>speculation.</h2>
+        <p class="lead">A solo public build by Jubayer Hossain.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="closing">
+    <div class="wrap reveal">
+      <div class="eyebrow" style="color:var(--amber)">Begin</div>
+      <h2 data-i18n="ctaTitle">Start calm.</h2>
+      <div class="actions">
+        <a class="btn primary" href="#check">Check a link</a>
+        <a class="btn secondary" href="https://github.com/Jubayer340/safestart-nft-safety" target="_blank" rel="noopener" style="color:var(--ivory)">View open source</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div><strong class="notranslate" style="color:var(--ivory)">SafeStart</strong><br>Never share seed phrase, private key, password or OTP.</div>
+    <div><a href="#check">Safety Check</a><br><a href="#nft">NFT Details</a><br><a href="#wallet">Wallet Check</a></div>
+    <div><a href="#roadmap">Roadmap</a><br><a href="#faq">FAQ</a><br><a href="#foundation">Foundation</a></div>
+    <div><a href="https://github.com/Jubayer340/safestart-nft-safety" target="_blank" rel="noopener">GitHub</a><br><a href="https://t.me/Jubayer01Web3" target="_blank" rel="noopener">Telegram</a><br><a href="https://discord.gg/QQkvRvrRw" target="_blank" rel="noopener">Discord</a></div>
+  </div>
+</footer>
+
+<button id="supportAvatar" type="button" aria-label="SafeStart support"></button>
+<div id="avatarBubble">Hello, need help? Click me</div>
+<div id="supportPanel" role="dialog" aria-label="SafeStart support">
+  <h3>SafeStart Support</h3>
+  <p>Support never asks for seed phrase, private key, password or OTP.</p>
+  <button class="btn dark" id="supportBtn" type="button">Close support</button>
 </div>
 
-<section id="features">
-<div class="eyebrow">Features</div><h2 data-i18n="featuresTitle">Everything a beginner needs before the first mint</h2>
-<p class="muted">Clear product points, written for international clients and new Web3 users.</p>
-<div class="grid">
-<div class="card reveal"><div class="icon">01</div><h3>Fake Mint Detection</h3><p>Identify warning signs such as seed phrase requests, unofficial links and pressure tactics.</p></div>
-<div class="card reveal"><div class="icon">02</div><h3>Wallet Safety</h3><p>Teach separate mint wallets, testnet practice and small first transactions.</p></div>
-<div class="card reveal"><div class="icon">03</div><h3>Responsible Spending</h3><p>Set limits, use cooling off time and avoid hype driven decisions.</p></div>
-<div class="card reveal"><div class="icon">04</div><h3>Global Language Support</h3><p>Professional global copy with language support for users around the world.</p></div>
-<div class="card reveal"><div class="icon">05</div><h3>Scam Examples</h3><p>Show real patterns of fake mint pages, phishing links and social engineering.</p></div>
-<div class="card reveal"><div class="icon">06</div><h3>Community Trust</h3><p>Give projects and communities one simple safety link to share with new members.</p></div>
-</div>
-</section>
+<script src="app.js"></script>
+<script>
+// Menu, language shortcut, ticker duplication, intro keyboard choice.
+// The intro never auto-enters: only Enter button, tap on intro, swipe, or keyboard.
+(function(){
+  var menu=document.getElementById('sideMenu');
+  document.getElementById('menuBtn').addEventListener('click',function(){menu.classList.toggle('open')});
+  document.getElementById('closeMenu').addEventListener('click',function(){menu.classList.remove('open')});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('open')})});
+  document.getElementById('lang').addEventListener('click',function(){document.getElementById('langPanel').classList.add('open')});
+  var track=document.getElementById('tickerTrack');
+  if(track) track.innerHTML+=track.innerHTML;
+  var splash=document.getElementById('splash');
+  var enterBtn=document.getElementById('swipeBtn');
+  if(enterBtn) enterBtn.focus({preventScroll:true});
+  document.addEventListener('keydown',function(e){
+    if(splash && document.body.contains(splash) && (e.key==='Enter'||e.key===' ') && document.activeElement===enterBtn){
+      e.preventDefault(); enterBtn.click();
+    }
+    if(e.key==='Escape'){ menu.classList.remove('open'); document.getElementById('langPanel').classList.remove('open'); }
+  });
+  function clearFields(ids,resultId,preview){
+    ids.forEach(function(id){var el=document.getElementById(id); if(el) el.value='';});
+    var box=document.getElementById(resultId); if(box) box.innerHTML=preview;
+  }
+  var cc=document.getElementById('clearCheck');
+  if(cc) cc.addEventListener('click',function(){clearFields(['url'],'resultContent','<div class="eyebrow">Safety result</div><p class="muted">Cleared. Nothing was saved.</p>')});
+  var cn=document.getElementById('clearNft');
+  if(cn) cn.addEventListener('click',function(){clearFields(['collection','tokenId','contract','marketplace'],'nftResult','<div class="eyebrow">NFT result</div><p class="muted">Cleared. Nothing was saved.</p>')});
+  var cw=document.getElementById('clearWallet');
+  if(cw) cw.addEventListener('click',function(){clearFields(['walletAddress'],'walletResult','<div class="eyebrow">Wallet result</div><p class="muted">Cleared. Nothing was saved.</p>')});
+  var closeSupport=document.getElementById('supportBtn');
+  if(closeSupport) closeSupport.addEventListener('click',function(){document.getElementById('supportPanel').classList.remove('open')});
 
-<section id="check">
-<div class="eyebrow">Live Safety Check</div><h2 data-i18n="tryTitle">Try the product experience</h2>
-<p class="muted">Answer four questions and receive a professional English safety result.</p>
-<div class="checker">
-<div class="panel">
-<label for="url">Mint page link</label>
-<input id="url" placeholder="https://example.com/mint">
-<label for="seed">Does the page ask for your seed phrase?</label>
-<div class="choice-group" id="seedGroup"><label class="choice"><input type="radio" name="seed" value="no" checked><span>No</span></label><label class="choice"><input type="radio" name="seed" value="yes"><span>Yes</span></label></div>
-<label for="official">Is this link from the official project account?</label>
-<div class="choice-group" id="officialGroup"><label class="choice"><input type="radio" name="official" value="yes" checked><span>Yes, official</span></label><label class="choice"><input type="radio" name="official" value="unknown"><span>Not sure</span></label><label class="choice"><input type="radio" name="official" value="no"><span>No</span></label></div>
-<label for="amount">How much money are you ready to risk in USD?</label>
-<input id="amount" type="number" value="20" min="0">
-<div class="actions"><button class="btn" id="checkBtn">Run Safety Check</button></div>
-</div>
-<div class="panel result" id="resultPanel">
-<div class="loading" id="loading"><div class="spinner"></div><strong>Checking mint safety...</strong><p>Verifying link signals, wallet risk and spending level.</p></div>
-<div id="resultContent">
-<div class="eyebrow">Result Preview</div>
-<div class="result-score">92 / 100</div>
-<div class="risk">Low Risk</div>
-<p class="muted">Your result will appear here with a clear score, risk level and recommended next steps in English.</p>
-</div>
-</div>
-</div>
-</section>
-
-<section id="nft-details" class="panel reveal">
-<div class="eyebrow">NFT Full Details</div>
-<h2>Check NFT token details before you buy or mint</h2>
-<p class="muted">Enter collection and token information to see a clear safety summary, marketplace availability and risk signals in one place.</p>
-<div class="checker">
-<div>
-<label for="collection">Collection name</label>
-<input id="collection" placeholder="Example NFT Collection">
-<label for="tokenId">Token ID</label>
-<input id="tokenId" placeholder="1234">
-<label for="contract">Contract address</label>
-<input id="contract" placeholder="0x...">
-<label for="marketplace">Marketplace link</label>
-<input id="marketplace" placeholder="https://opensea.io/assets/...">
-<label>Is this NFT available in the market?</label>
-<div class="choice-group"><label class="choice"><input type="radio" name="market" value="yes" checked><span>Yes, available</span></label><label class="choice"><input type="radio" name="market" value="no"><span>Not available</span></label><label class="choice"><input type="radio" name="market" value="unknown"><span>Not sure</span></label></div>
-<label>Is the collection verified?</label>
-<div class="choice-group"><label class="choice"><input type="radio" name="verified" value="yes"><span>Verified</span></label><label class="choice"><input type="radio" name="verified" value="unknown" checked><span>Not sure</span></label><label class="choice"><input type="radio" name="verified" value="no"><span>Not verified</span></label></div>
-<div class="actions"><button class="btn" id="nftCheckBtn">Check NFT Details</button></div>
-</div>
-<div class="panel result" id="nftResult">
-<div class="eyebrow">NFT Result</div>
-<h3>Full details will appear here</h3>
-<p class="muted">Collection, token ID, contract, marketplace availability, verified status and safety recommendation.</p>
-</div>
-</div>
-</section>
-<section id="wallet-nft" class="panel reveal">
-<div class="eyebrow">Wallet NFT Check</div>
-<h2>See wallet NFTs, spam risk and market details</h2>
-<p class="muted">Paste a public wallet address to review NFT count, possible spam, listed status, floor price signals, holders and official source links. Never enter seed phrase or private key.</p>
-<div class="checker">
-<div>
-<label for="walletAddress">Wallet address</label>
-<input id="walletAddress" placeholder="0x... public wallet address">
-<label>Chain</label>
-<div class="chain-grid" id="chainGrid">
-<button type="button" class="chain-logo active" data-chain="ethereum"><img alt="Ethereum logo" src="https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/info/logo.png">Ethereum</button>
-<button type="button" class="chain-logo" data-chain="bnb"><img alt="BNB logo" src="https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/smartchain/info/logo.png">BNB</button>
-<button type="button" class="chain-logo" data-chain="polygon"><img alt="Polygon logo" src="https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/polygon/info/logo.png">Polygon</button>
-<button type="button" class="chain-logo" data-chain="base"><img alt="Base logo" src="https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/base/info/logo.png">Base</button>
-<button type="button" class="chain-logo" data-chain="solana"><img alt="Solana logo" src="https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/solana/info/logo.png">Solana</button>
-<button type="button" class="chain-logo" data-chain="cardano"><img alt="Cardano ADA logo" src="https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/cardano/info/logo.png">Cardano ADA</button>
-<button type="button" class="chain-logo" data-chain="ton"><img alt="Telegram TON logo" src="https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ton/info/logo.png">Telegram TON</button>
-</div>
-<label for="chain">Selected chain</label>
-<select id="chain"><option value="ethereum">Ethereum</option><option value="polygon">Polygon</option><option value="base">Base</option><option value="bnb">BNB Chain</option><option value="solana">Solana</option><option value="cardano">Cardano ADA</option><option value="ton">Telegram TON</option></select>
-<div class="actions"><button class="btn" id="walletCheckBtn">Check Wallet NFTs</button></div>
-<p class="muted">Sources</p>
-<div class="actions">
-<a class="btn secondary" target="_blank" href="https://opensea.io">OpenSea</a>
-<a class="btn secondary" target="_blank" href="https://blur.io">Blur</a>
-<a class="btn secondary" target="_blank" href="https://magiceden.io">Magic Eden</a>
-<a class="btn secondary" target="_blank" href="https://etherscan.io">Etherscan</a>
-</div>
-</div>
-<div class="panel result" id="walletResult">
-<div class="eyebrow">Wallet Result</div>
-<h3>NFT details will appear here</h3>
-<p class="muted">Total NFTs, real or spam signals, listed status, floor price, buyers, sellers, holders and official links.</p>
-</div>
-</div>
-</section>
-<section class="reveal">
-<div class="eyebrow">How It Works</div><h2 data-i18n="howTitle">From confusion to confident first mint</h2>
-<div class="steps">
-<div class="step reveal"><div class="num">1</div><h3>Paste Link</h3><p>Start with the exact mint page you are about to trust.</p></div>
-<div class="step reveal"><div class="num">2</div><h3>Answer Questions</h3><p>Seed phrase, official source and spending amount.</p></div>
-<div class="step reveal"><div class="num">3</div><h3>Receive Score</h3><p>See risk clearly with reasons, not fear.</p></div>
-<div class="step reveal"><div class="num">4</div><h3>Act Safely</h3><p>Verify, slow down, test small or walk away.</p></div>
-</div>
-</section>
-
-<section class="reveal">
-<div class="eyebrow">Why SafeStart</div><h2 data-i18n="whyTitle">Safety education at the moment of risk</h2>
-<p class="muted">New users do not lose money because they are careless. They lose money because clear safety education is missing when a mint page asks them to connect a wallet. SafeStart brings that education into the journey itself.</p>
-<div class="grid">
-<div class="card reveal"><h3>For Beginners</h3><p>Simple language, clear score and practical next steps.</p></div>
-<div class="card reveal"><h3>For Communities</h3><p>A trusted safety link for Discord, Telegram and X communities.</p></div>
-<div class="card reveal"><h3>For Projects</h3><p>Reduce fake mint damage and build stronger user trust.</p></div>
-</div>
-</section>
-
-<section id="roadmap">
-<div class="eyebrow">Roadmap</div><h2 data-i18n="roadmapTitle">From public proof to complete safety product</h2>
-<div class="steps">
-<div class="step reveal"><div class="num">1</div><h3>Safety Checker</h3><p>Mint score, wallet rules and beginner guidance.</p></div>
-<div class="step reveal"><div class="num">2</div><h3>Scam Library</h3><p>Fake mint and phishing examples explained simply.</p></div>
-<div class="step reveal"><div class="num">3</div><h3>Testnet Practice</h3><p>Practice safely before real money is involved.</p></div>
-<div class="step reveal"><div class="num">4</div><h3>Community Reports</h3><p>Users report risky pages and protect others.</p></div>
-</div>
-</section>
-
-<section class="reveal panel">
-<div class="eyebrow">Global Language Support</div><h2>Global Languages</h2>
-<p class="muted">SafeStart is built for global clients and beginners, with language support for users around the world.</p>
-<p class="muted">Never share your seed phrase. Verify official links. Start small. Do not mint in a hurry.</p>
-</section>
-
-
-
-<section id="support" class="panel reveal"><div class="eyebrow">Support Team</div><h2>Support and community</h2><p class="muted">Get help, report risky mint pages and connect with the SafeStart community.</p><div class="actions"><a class="btn" href="https://t.me/Jubayer01Web3" target="_blank" rel="noopener">Telegram Community</a><a class="btn secondary" href="https://discord.gg/QQkvRvrRw" target="_blank" rel="noopener">Discord Community</a><a class="btn secondary" href="https://github.com/Jubayer340/safestart-nft-safety" target="_blank" rel="noopener">Visit Website</a></div></section>
-<section id="foundation" class="panel reveal"><div class="eyebrow">Foundation</div><h2>Built for foundations and ecosystems</h2><p class="muted">SafeStart helps foundations, gaming ecosystems and NFT communities onboard beginners safely with global language support, clear safety scoring and practical education.</p><div class="grid"><div class="card reveal"><h3>For Foundations</h3><p>Safer onboarding for new users and communities.</p></div><div class="card reveal"><h3>For Ecosystems</h3><p>Reduce fake mint damage and build trust.</p></div><div class="card reveal"><h3>For Communities</h3><p>One safety link for Discord, Telegram and X.</p></div></div></section>
-<section id="faq">
-<div class="eyebrow">FAQ</div><h2 data-i18n="faqTitle">Common questions</h2>
-<div class="faq">
-<div class="card reveal"><h3>Does SafeStart connect my wallet?</h3><p>No. This demo teaches safety without wallet connection or signing.</p></div>
-<div class="card reveal"><h3>Who is SafeStart for?</h3><p>Beginners entering NFT, gaming and Web3, plus communities that onboard them.</p></div>
-<div class="card reveal"><h3>Is SafeStart a company?</h3><p>SafeStart is an idea stage project by Jubayer Hossain from Bangladesh.</p></div>
-<div class="card reveal"><h3>What is the goal?</h3><p>Help new users avoid scams and build confidence before spending real money.</p></div>
-</div>
-</section>
-
-<section class="reveal panel cta">
-<div class="eyebrow">SafeStart</div>
-<h2 data-i18n="ctaTitle">Build trust before the first transaction</h2>
-<p class="muted">A safer first step for NFT beginners, communities and projects.</p>
-<div class="actions" style="justify-content:center"><a class="btn" href="#check">Try Safety Check</a></div>
-</section>
-
-<div class="footer"><span>SafeStart · NFT Safety Starter</span><span>Built by Jubayer Hossain · Bangladesh · Global language support</span></div>
-<div id="google_translate_element"></div></main>
-<script>function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:"en",autoDisplay:false},"google_translate_element");}</script><script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-
-<button class="support-avatar notranslate" id="supportAvatar" aria-label="Support help">
-<svg viewBox="0 0 100 110" fill="none">
-<rect x="28" y="18" width="44" height="38" rx="14" fill="#0b2015" stroke="#35d07f" stroke-width="3"/>
-<circle cx="41" cy="36" r="5" fill="#35d07f"/><circle cx="59" cy="36" r="5" fill="#35d07f"/>
-<path d="M40 47c6 5 14 5 20 0" stroke="#b9f3d0" stroke-width="3" stroke-linecap="round"/>
-<path d="M50 18V8" stroke="#35d07f" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="6" r="4" fill="#35d07f"/>
-<rect x="34" y="60" width="32" height="26" rx="10" fill="#35d07f"/>
-<path d="M50 66l10 4v6c0 6-4 10-10 12-6-2-10-6-10-12v-6l10-4z" fill="white"/>
-<g class="robot-arm"><path d="M34 66L18 52" stroke="#35d07f" stroke-width="7" stroke-linecap="round"/><circle cx="16" cy="50" r="6" fill="#b9f3d0"/></g>
-<path d="M66 66l14 10" stroke="#35d07f" stroke-width="7" stroke-linecap="round"/><circle cx="82" cy="78" r="6" fill="#b9f3d0"/>
-<path d="M42 86v14M58 86v14" stroke="#35d07f" stroke-width="7" stroke-linecap="round"/>
-<path d="M34 104h14M52 104h14" stroke="#b9f3d0" stroke-width="6" stroke-linecap="round"/>
-</svg>
-</button>
-<div class="support-panel" id="supportPanel">
-<div class="eyebrow">Support Help</div>
-<h3>Need help?</h3>
-<p class="muted">SafeStart support team is ready on Telegram and Discord.</p>
-<div class="actions"><a class="btn" target="_blank" href="https://t.me/Jubayer01Web3">Telegram Support</a><a class="btn secondary" target="_blank" href="https://discord.gg/QQkvRvrRw">Discord Support</a></div>
-</div>
-<div class="avatar-bubble" id="avatarBubble">Hello, need help? Click me</div><script src="app.js"></script><style>@media(max-width:700px){body *{max-width:100%}h1,h2,h3,.card h2,.panel h2{font-size:24px!important;line-height:1.25!important;letter-spacing:0!important}.score,.score-number,.ring{font-size:36px!important}.card p,.panel p{font-size:16px!important}}</style><style>@media(max-width:700px){html{font-size:15px}body{font-size:15px!important;line-height:1.5}h1{font-size:30px!important}h2{font-size:22px!important}h3{font-size:18px!important}.card,.panel,section{padding:16px!important;margin:12px!important}.card *,section *{font-size:15px!important;line-height:1.45!important}.card h2,.card h3{font-size:20px!important}.score,.ring{width:110px!important;height:110px!important;font-size:28px!important}}</style><style>#supportBtn,.support-avatar,.black-hole{width:42px!important;height:42px!important;bottom:14px!important;left:14px!important}</style><script>document.addEventListener('click',e=>{let b=e.target.closest('#supportBtn,.support-avatar,.black-hole');if(!b)return;let p=document.querySelector('#supportPanel,.support-panel');if(p)p.style.display=p.style.display==='block'?'none':'block'})</script><button id="menuBtn" style="position:fixed;top:14px;right:110px;z-index:9999;background:#0a2e1c;color:white;border:1px solid #35d07f;border-radius:12px;padding:8px 12px">⋮</button><aside id="sideMenu" style="display:none;position:fixed;top:0;right:0;width:260px;height:100%;background:#062417;z-index:10000;padding:24px;color:white"><button onclick="document.getElementById('sideMenu').style.display='none'">×</button><h3>SafeStart Menu</h3><p>Support Team</p><p>Documentation</p><p>Foundation</p><p>Roadmap</p><p>FAQ</p><p>Visit Website</p><p>GitHub</p><p>Community</p></aside><script>document.getElementById('menuBtn').onclick=()=>{let m=document.getElementById('sideMenu');m.style.display=m.style.display==='block'?'none':'block'}</script><style id="homepage-polish">
-main{max-width:1080px!important;padding:24px 18px 52px!important}
-.hero{padding:36px!important;gap:28px!important;border-radius:26px!important}
-h1{font-size:clamp(32px,4.6vw,52px)!important;line-height:1.05!important;letter-spacing:-.02em!important}
-.lead{font-size:16px!important;line-height:1.65!important}
-h2{font-size:clamp(22px,3vw,30px)!important;line-height:1.2!important}
-h3{font-size:17px!important;line-height:1.35!important}
-p,li{font-size:15px!important;line-height:1.65!important}
-.btn{padding:12px 18px!important;font-size:14.5px!important;border-radius:14px!important}
-.brand-name{font-size:20px!important}.logo{width:40px!important;height:40px!important}
-.nav-inner{padding:10px 18px!important}
-.card,.panel{padding:20px!important;border-radius:20px!important}
-.splash-name{font-size:clamp(36px,7vw,58px)!important}
-#supportAvatar{width:42px!important;height:42px!important;min-width:42px!important;padding:0!important;border-radius:50%!important;background:radial-gradient(circle at 50% 50%,#000 0 36%,#0b2418 52%,#35d07f 70%,#000 78%)!important;border:1px solid rgba(53,208,127,.75)!important;box-shadow:0 0 18px rgba(53,208,127,.45),inset 0 0 12px #000!important;color:transparent!important;overflow:hidden!important}
-#menuBtn{font-size:20px!important;line-height:1!important}
-#sideMenu>button:first-child{font-size:26px!important;line-height:1!important;background:none!important;border:0!important;color:#fff!important;cursor:pointer!important;float:right!important;padding:2px 6px!important}
-@media(max-width:700px){main{padding:14px 12px 42px!important}.hero{padding:22px 18px!important;gap:20px!important;border-radius:22px!important}h1{font-size:29px!important}.lead{font-size:15px!important}h2{font-size:21px!important}h3{font-size:16px!important}p,li{font-size:14.5px!important}.btn{padding:11px 14px!important;font-size:14px!important}.brand-name{font-size:18px!important}.logo{width:34px!important;height:34px!important}.card,.panel{padding:16px!important}}
-</style><style id="homepage-polish-2">
-body{letter-spacing:normal!important}
-p,.lead,.badge,.eyebrow{letter-spacing:normal!important;text-align:left!important}
-.badge,.eyebrow{font-size:12.5px!important;padding:8px 13px!important}
-.nav-links a{font-size:13.5px!important;letter-spacing:normal!important}
-.brand-sub{font-size:9.5px!important;letter-spacing:.14em!important}
-.hero{grid-template-columns:1.05fr .95fr!important;align-items:center!important}
-.score-card{padding:24px!important;border-radius:24px!important}
-.score-card *{letter-spacing:normal!important}
-.score-top{display:flex!important;justify-content:space-between!important;gap:12px!important;font-size:15px!important;line-height:1.4!important}
-.score-top span{font-size:15px!important}
-.ring{width:152px!important;height:152px!important;margin:20px auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important}
-.ring strong{font-size:46px!important;line-height:1!important}
-.ring small{font-size:13px!important;line-height:1.4!important}
-.mini-grid{gap:12px!important}
-.mini{padding:14px!important;border-radius:16px!important}
-.mini strong{display:block!important;font-size:16px!important;line-height:1.35!important}
-.mini span{display:block!important;font-size:13px!important;line-height:1.45!important;margin-top:4px!important}
-.stats{gap:12px!important;margin-top:18px!important}
-.stats strong{display:block!important;font-size:21px!important;line-height:1.2!important}
-.stats span{display:block!important;font-size:12px!important;line-height:1.4!important}
-.feature-card,.card p,.panel p{letter-spacing:normal!important}
-@media(max-width:700px){.hero{grid-template-columns:1fr!important}.score-card{padding:18px!important}.ring{width:132px!important;height:132px!important}.ring strong{font-size:40px!important}.score-top,.score-top span{font-size:14px!important}.mini strong{font-size:15px!important}}
-</style><style id="homepage-polish-3">
-.score-card strong{font-size:16px!important;line-height:1.35!important}
-.score-card span{font-size:13px!important;line-height:1.5!important}
-.score-card .score-top,.score-card .score-top span{font-size:15px!important}
-.score-card .ring{position:relative!important;justify-content:center!important;padding:0!important}
-.score-card .ring strong{font-size:46px!important;line-height:1!important;position:static!important;transform:none!important}
-.score-card .ring small{font-size:13px!important;position:static!important;transform:none!important;margin-top:6px!important}
-.stats strong,.score-card~.stats strong{font-size:21px!important}
-@media(max-width:700px){.score-card .ring strong{font-size:40px!important}}
-</style><style id="homepage-polish-4">
-.mini div{font-size:13.5px!important;line-height:1.5!important;letter-spacing:normal!important}
-.mini b{font-size:15.5px!important;line-height:1.35!important;margin-bottom:4px!important;letter-spacing:normal!important}
-.mini{padding:14px!important;border-radius:16px!important}
-.ring>div{position:relative!important;z-index:2!important;text-align:center!important}
-.ring strong{position:relative!important;z-index:2!important;font-size:46px!important;line-height:1!important;color:#fff!important}
-.ring small{position:relative!important;z-index:2!important;font-size:13px!important;margin-top:6px!important}
-.stat{padding:16px!important;border-radius:18px!important}
-.stat b{display:block!important;font-size:22px!important;line-height:1.2!important;letter-spacing:normal!important}
-.stat span{display:block!important;font-size:12.5px!important;line-height:1.45!important;margin-top:4px!important;letter-spacing:normal!important}
-.brand-name,.brand-sub{display:block!important}
-@media(max-width:700px){.ring strong{font-size:40px!important}.stat b{font-size:19px!important}}
-</style><style id="homepage-polish-5">.ring{display:grid!important;place-items:center!important}.ring>div{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;height:100%!important;width:100%!important}</style></body>
+  // NFT benefit summary + honest direct-sell preview.
+  var marketplaces={
+    opensea:{name:'OpenSea',url:'https://opensea.io/'},
+    blur:{name:'Blur',url:'https://blur.io/'},
+    magiceden:{name:'Magic Eden',url:'https://magiceden.io/'}
+  };
+  function valueOf(id){var el=document.getElementById(id);return el?el.value.trim():''}
+  function selectedMarketplace(){
+    var chosen=document.querySelector('input[name="sellMarketplace"]:checked');
+    return marketplaces[chosen?chosen.value:'opensea']||marketplaces.opensea;
+  }
+  function selectedChainName(){
+    var active=document.querySelector('.chain-logo.active');
+    return active?active.textContent.trim():'Ethereum';
+  }
+  function formatAmount(value,currency){
+    var number=Number(value);
+    if(!value||!isFinite(number)||number<=0) return '';
+    return number.toLocaleString(undefined,{maximumFractionDigits:8})+' '+currency;
+  }
+  function escapeHtml(value){
+    return String(value).replace(/[&<>"']/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]});
+  }
+  function updateBenefit(){
+    var currency=valueOf('sellCurrency')||'ETH';
+    var floor=formatAmount(valueOf('sellFloor'),currency);
+    var price=formatAmount(valueOf('sellPrice'),currency);
+    var market=document.querySelector('input[name="market"]:checked');
+    var listed=document.getElementById('benefitListed');
+    var floorBox=document.getElementById('benefitFloor');
+    var chainBox=document.getElementById('benefitChain');
+    var sellBox=document.getElementById('benefitSell');
+    var sellBtn=document.getElementById('sellBtn');
+    if(floorBox) floorBox.textContent=floor||'Check live';
+    if(listed) listed.textContent=!market||market.value==='unknown'?'Not sure':(market.value==='yes'?'Listed':'Not listed');
+    if(chainBox) chainBox.textContent=selectedChainName();
+    if(sellBox) sellBox.textContent=(valueOf('collection')&&valueOf('tokenId')&&price)?'Preview ready':'Add NFT + price';
+    if(sellBtn) sellBtn.textContent='Sell on '+selectedMarketplace().name;
+  }
+  ['collection','tokenId','contract','marketplace','sellFloor','sellPrice','sellCurrency','sellDuration'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el){el.addEventListener('input',updateBenefit);el.addEventListener('change',updateBenefit);}
+  });
+  document.querySelectorAll('input[name="market"],input[name="sellMarketplace"],.chain-logo').forEach(function(el){
+    el.addEventListener('change',updateBenefit);
+    el.addEventListener('click',function(){setTimeout(updateBenefit,0)});
+  });
+  var nftCheckBtn=document.getElementById('nftCheckBtn');
+  if(nftCheckBtn) nftCheckBtn.addEventListener('click',function(){
+    setTimeout(function(){
+      var score=document.querySelector('#nftResult .result-score');
+      var safety=document.getElementById('benefitSafety');
+      if(score&&safety) safety.textContent=score.textContent.trim().replace(/\s+/g,' ');
+      updateBenefit();
+    },0);
+  });
+  var clearNftBtn=document.getElementById('clearNft');
+  if(clearNftBtn) clearNftBtn.addEventListener('click',function(){
+    var safety=document.getElementById('benefitSafety');
+    if(safety) safety.textContent='Run check';
+    setTimeout(updateBenefit,0);
+  });
+  var sellBtn=document.getElementById('sellBtn');
+  if(sellBtn) sellBtn.addEventListener('click',function(){
+    var market=selectedMarketplace();
+    var collection=valueOf('collection');
+    var tokenId=valueOf('tokenId');
+    var contract=valueOf('contract');
+    var currency=valueOf('sellCurrency')||'ETH';
+    var floor=formatAmount(valueOf('sellFloor'),currency);
+    var price=formatAmount(valueOf('sellPrice'),currency);
+    var duration=valueOf('sellDuration')||'30 days';
+    var result=document.getElementById('sellResult');
+    var missing=[];
+    if(!collection) missing.push('collection name');
+    if(!tokenId) missing.push('token ID');
+    if(!contract) missing.push('contract address');
+    if(!price) missing.push('sell price');
+    if(missing.length){
+      result.innerHTML='<div class="eyebrow">Before you sell</div><h4>Add the missing details.</h4><p class="muted">Missing: '+escapeHtml(missing.join(', '))+'. Nothing has been listed.</p><div class="actions"><a class="btn secondary" href="#nft">Add NFT details</a></div>';
+      result.scrollIntoView({behavior:'smooth',block:'nearest'});
+      return;
+    }
+    var comparison='';
+    var floorNumber=Number(valueOf('sellFloor'));
+    var priceNumber=Number(valueOf('sellPrice'));
+    if(floor&&floorNumber>0&&priceNumber>0){
+      var diff=((priceNumber-floorNumber)/floorNumber)*100;
+      comparison='<li><strong>Compared with floor:</strong> '+(diff===0?'Same as the floor you entered':Math.abs(diff).toFixed(1)+'% '+(diff>0?'above':'below')+' the floor you entered')+'</li>';
+    }
+    result.innerHTML='<div class="eyebrow">Direct sell preview</div><h4>Not listed yet.</h4>'+
+      '<p class="muted">Finish on '+escapeHtml(market.name)+'. Connect your wallet there and sign the listing yourself. SafeStart cannot complete the sale from this static demo.</p>'+
+      '<ul><li><strong>NFT:</strong> '+escapeHtml(collection)+' #'+escapeHtml(tokenId)+'</li>'+
+      '<li><strong>Chain:</strong> '+escapeHtml(selectedChainName())+'</li>'+
+      '<li><strong>Contract:</strong> '+escapeHtml(contract)+'</li>'+
+      '<li><strong>Floor you entered:</strong> '+escapeHtml(floor||'Check live on the marketplace')+'</li>'+
+      '<li><strong>Your price:</strong> '+escapeHtml(price)+'</li>'+comparison+
+      '<li><strong>Duration:</strong> '+escapeHtml(duration)+'</li>'+
+      '<li><strong>Next step:</strong> Wallet signature required on '+escapeHtml(market.name)+'.</li></ul>'+
+      '<div class="actions"><a class="btn primary" href="'+market.url+'" target="_blank" rel="noopener">Continue to '+escapeHtml(market.name)+'</a></div>';
+    updateBenefit();
+    window.open(market.url,'_blank','noopener');
+  });
+  updateBenefit();
+})();
+</script>
+</body>
 </html>
-
-<style id="ring-center">.ring>div{transform:translateY(36px)!important}</style>
