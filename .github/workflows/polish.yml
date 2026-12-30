@@ -1,0 +1,44 @@
+name: Polish SafeStart homepage
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  polish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import pathlib
+          p=pathlib.Path('index.html');s=p.read_text()
+          css='''<style id="homepage-polish-2">
+          body{letter-spacing:normal!important}
+          p,.lead,.badge,.eyebrow{letter-spacing:normal!important;text-align:left!important}
+          .badge,.eyebrow{font-size:12.5px!important;padding:8px 13px!important}
+          .nav-links a{font-size:13.5px!important;letter-spacing:normal!important}
+          .brand-sub{font-size:9.5px!important;letter-spacing:.14em!important}
+          .hero{grid-template-columns:1.05fr .95fr!important;align-items:center!important}
+          .score-card{padding:24px!important;border-radius:24px!important}
+          .score-card *{letter-spacing:normal!important}
+          .score-top{display:flex!important;justify-content:space-between!important;gap:12px!important;font-size:15px!important;line-height:1.4!important}
+          .score-top span{font-size:15px!important}
+          .ring{width:152px!important;height:152px!important;margin:20px auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important}
+          .ring strong{font-size:46px!important;line-height:1!important}
+          .ring small{font-size:13px!important;line-height:1.4!important}
+          .mini-grid{gap:12px!important}
+          .mini{padding:14px!important;border-radius:16px!important}
+          .mini strong{display:block!important;font-size:16px!important;line-height:1.35!important}
+          .mini span{display:block!important;font-size:13px!important;line-height:1.45!important;margin-top:4px!important}
+          .stats{gap:12px!important;margin-top:18px!important}
+          .stats strong{display:block!important;font-size:21px!important;line-height:1.2!important}
+          .stats span{display:block!important;font-size:12px!important;line-height:1.4!important}
+          .feature-card,.card p,.panel p{letter-spacing:normal!important}
+          @media(max-width:700px){.hero{grid-template-columns:1fr!important}.score-card{padding:18px!important}.ring{width:132px!important;height:132px!important}.ring strong{font-size:40px!important}.score-top,.score-top span{font-size:14px!important}.mini strong{font-size:15px!important}}
+          </style>'''
+          if 'homepage-polish-2' not in s:s=s.replace('</body>',css+'</body>')
+          p.write_text(s)
+          PY
+          git rm -q .github/workflows/polish.yml
+          git config user.name Jubayer340;git config user.email actions@github.com
+          git add index.html;git commit -m "Smaller beautiful homepage score card text";git push
