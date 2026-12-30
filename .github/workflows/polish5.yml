@@ -1,0 +1,22 @@
+name: Polish5
+on:
+  push:
+    paths: ['.github/workflows/polish5.yml']
+permissions:
+  contents: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import pathlib
+          p=pathlib.Path('index.html');s=p.read_text()
+          css='<style id="homepage-polish-5">.ring{display:grid!important;place-items:center!important}.ring>div{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;height:100%!important;width:100%!important}</style>'
+          if 'homepage-polish-5' not in s:s=s.replace('</body>',css+'</body>')
+          p.write_text(s)
+          PY
+          git rm -q .github/workflows/polish5.yml
+          git config user.name Jubayer340;git config user.email actions@github.com
+          git add index.html;git commit -m "Center safety score ring text";git push
