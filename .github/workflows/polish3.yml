@@ -1,0 +1,31 @@
+name: Polish3
+on:
+  push:
+    paths: ['.github/workflows/polish3.yml']
+permissions:
+  contents: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import pathlib
+          p=pathlib.Path('index.html');s=p.read_text()
+          css='''<style id="homepage-polish-3">
+          .score-card strong{font-size:16px!important;line-height:1.35!important}
+          .score-card span{font-size:13px!important;line-height:1.5!important}
+          .score-card .score-top,.score-card .score-top span{font-size:15px!important}
+          .score-card .ring{position:relative!important;justify-content:center!important;padding:0!important}
+          .score-card .ring strong{font-size:46px!important;line-height:1!important;position:static!important;transform:none!important}
+          .score-card .ring small{font-size:13px!important;position:static!important;transform:none!important;margin-top:6px!important}
+          .stats strong,.score-card~.stats strong{font-size:21px!important}
+          @media(max-width:700px){.score-card .ring strong{font-size:40px!important}}
+          </style>'''
+          if 'homepage-polish-3' not in s:s=s.replace('</body>',css+'</body>')
+          p.write_text(s)
+          PY
+          git rm -q .github/workflows/polish3.yml
+          git config user.name Jubayer340;git config user.email actions@github.com
+          git add index.html;git commit -m "Fix score card mini text size";git push
